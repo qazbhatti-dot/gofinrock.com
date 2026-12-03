@@ -1218,6 +1218,34 @@
 // sentences, as many as the card has room for; the whole of it is in the page.
 // The step follows the page's own scroll and never holds it: a bar goes to its
 // step when tapped, and Skip goes to whatever follows the tour.
+// The small proof chips that float at a phone's edge, as on the home hero: one
+// or two per step, written "First line · second line" and split with | between
+// them. The old ones leave as the new ones arrive.
+function frChips(host, spec, icon, c) {
+  if (!host) return;
+  [].forEach.call(host.querySelectorAll('.tchip'), function (o) { o.classList.remove('in'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 320); });
+  if (!spec) return;
+  spec.split('|').forEach(function (t, k) {
+    // "…@56" sets how far down the phone this chip stands, in per cent, where the usual place would sit on the screen's main figure.
+    var at = t.match(/@(\d+)$/); if (at) t = t.slice(0, at.index);
+    var i = t.lastIndexOf(' · '), a, b, el = document.createElement('div');
+    if (i > 0) { a = t.slice(0, i); b = t.slice(i + 3); }
+    else { var w = t.split(' '), h = 1, best = 1e9; for (var j = 1; j < w.length; j++) { var d = Math.abs(w.slice(0, j).join(' ').length - w.slice(j).join(' ').length); if (d < best) { best = d; h = j; } } a = w.slice(0, h).join(' '); b = w.slice(h).join(' '); }
+    el.className = 'chip tchip ' + (k ? 'b' : 'a') + (i > 0 ? '' : ' one'); el.setAttribute('aria-hidden', 'true');
+    el.style.setProperty('--c', c); if (at) el.style.top = at[1] + '%';
+    el.innerHTML = '<i class="ic">' + (icon || '') + '</i><span><b></b><small></small></span>';
+    el.querySelector('b').textContent = a; el.querySelector('small').textContent = b;
+    host.appendChild(el);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); });
+  });
+}
+// A phone answers a change of step with a small hop, leaning the other way each time.
+function frHop(ph, i) {
+  if (!ph) return;
+  ph.style.setProperty('--rot', (i % 2 ? .9 : -.9) + 'deg');
+  ph.classList.remove('hop'); void ph.offsetWidth; ph.classList.add('hop');
+}
+
 // Any block built as a tour (.tour holding .stage and .steps) is run by this
 // one script: the home page's five screens and My Life's eight areas alike.
 [].forEach.call(document.querySelectorAll('.tour'), function (tour) {
@@ -1267,13 +1295,25 @@
   }
   function fill(i) {
     var s = steps[i], n = s.querySelector('.n'), h = s.querySelector('h3'), p = s.querySelector('h3 + p');
-    cap.innerHTML = (n ? '<p class="n">' + n.innerHTML + '</p>' : '') + (h ? '<h3>' + h.innerHTML + '</h3>' : '') + (p ? '<p>' + lead(p) + '</p>' : '');
+    var si = s.querySelector('.si');
+    cap.innerHTML = (si ? '<div class="chd"><i class="ic">' + si.innerHTML + '</i>' + (n ? '<p class="n">' + n.innerHTML + '</p>' : '') + '</div>' : n ? '<p class="n">' + n.innerHTML + '</p>' : '') + (h ? '<h3>' + h.innerHTML + '</h3>' : '') + (p ? '<p>' + lead(p) + '</p>' : '');
   }
-  var shown = 0, t1; fill(0);
+  // A step may carry a colour of its own (data-c) and proof chips (data-chips):
+  // the card's light and the bars take the colour, the chips float at the phone's edge.
+  var hued = !!steps[0].dataset.c, phoneEl = stage.querySelector('.phone');
+  if (hued) tour.classList.add('hued');
+  function dress(i, first) {
+    if (!hued) return;
+    var s = steps[i], c = s.dataset.c, si = s.querySelector('.si');
+    tour.style.setProperty('--tc', 'rgb(' + c + ')'); tour.style.setProperty('--c', c);
+    frChips(phoneEl, s.dataset.chips, si ? si.innerHTML : '', c);
+    if (!first && !calm.matches) frHop(phoneEl, i);
+  }
+  var shown = 0, t1; fill(0); dress(0, true);
   function show(i) {
     if (i === shown) return;
     cap.style.setProperty('--d', i > shown ? 1 : -1);
-    shown = i;
+    shown = i; dress(i);
     steps.forEach(function (x, j) { x.classList.toggle('on', j === i); });
     shots.forEach(function (x, j) { x.classList.toggle('on', j === i); x.classList.toggle('up', j < i); });
     cap.classList.remove('pre'); cap.classList.add('out');
@@ -1331,13 +1371,17 @@ document.addEventListener('click', function (e) {
   var row = sec.querySelector('.life-tabs'), cap = null, stage = sec.querySelector('.life-stage');
   if (!tabs.length || tabs.length !== imgs.length) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cur = 0, timer = 0, auto = !calm;
+  var cur = 0, timer = 0, auto = !calm, dressed = false;
   function show(i) {
     cur = i;
     tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
     imgs.forEach(function (im, j) { im.classList.toggle('on', j === i); im.classList.toggle('up', j < i); });
     var sm = tabs[i].querySelector('small'); if (cap && sm) cap.textContent = sm.textContent;
     if (stage) stage.setAttribute('aria-labelledby', tabs[i].id);
+    var c = tabs[i].style.getPropertyValue('--c').trim(), ico = tabs[i].querySelector('.ic'), ph = stage && stage.querySelector('.phone');
+    sec.style.setProperty('--tc', 'rgb(' + c + ')');
+    if (row.offsetParent) { frChips(ph, tabs[i].dataset.chips, ico ? ico.innerHTML : '', c); if (!calm && dressed) frHop(ph, i); }
+    dressed = true;
     if (row.scrollWidth > row.clientWidth + 4) row.scrollTo({ left: tabs[i].offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
   }
   function stop() { auto = false; clearInterval(timer); sec.classList.remove('auto'); }
@@ -1355,6 +1399,7 @@ document.addEventListener('click', function (e) {
     new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { imgs.forEach(function (im) { im.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(sec);
     new IntersectionObserver(function (es) {
       clearInterval(timer); sec.classList.remove('auto');
+      if (es[0].isIntersecting && !dressed && row.offsetParent) show(cur);
       if (!auto || !es[0].isIntersecting || !row.offsetParent) return;
       sec.classList.add('auto');
       timer = setInterval(function () { show((cur + 1) % tabs.length); }, 3600);
