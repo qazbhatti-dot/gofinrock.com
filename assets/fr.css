@@ -2929,11 +2929,12 @@ main>section.hero:only-child{display:grid;align-items:center;min-height:min(62vh
 
 /* A clean site (the owner, 3 Dec 2026): one Start free on screen, prices on
    the pricing page, nothing said twice. */
-/* While a page's own Start free is in view the sticky bar slides away and the header's button steps aside. */
+/* While a page's own Start free is in view the sticky bar slides away, and on a phone the header's button steps aside.
+   On a wider screen the header's button stays: a gap beside Sign in reads as a missing button, not a tidier page. */
 html.cta-on .mcta,html.cta-on .mcta.show{transform:translateY(110%)!important}
 .mcta{transition:transform .45s cubic-bezier(.16,1,.3,1)}
 .hdr .cta{transition:opacity .3s}
-html.cta-on .hdr .cta{opacity:0;pointer-events:none}
+@media(max-width:759px){html.cta-on .hdr .cta{opacity:0;pointer-events:none}}
 .fr-chat{transition:opacity .3s,bottom .3s cubic-bezier(.16,1,.3,1),transform .2s,box-shadow .2s}
 @media(max-width:759px){html.end-on .fr-chat{opacity:0;pointer-events:none}}
 /* The one price line a page carries, under its closing button. */
