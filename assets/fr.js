@@ -165,6 +165,18 @@
     stepsM.forEach(function (el) { mo.observe(el); });
   }
   var mc = document.querySelector('.mcta'), hero = document.querySelector('.hero');
+  // One Start free on the screen at a time: while a page's own orange button is in view, the sticky bar slides away
+  // and the header's steps aside; they come back when it has gone. The closing band also clears the chat's pill, which
+  // would otherwise stand on its phone.
+  if ('IntersectionObserver' in window) {
+    var ctas = [].filter.call(document.querySelectorAll('main .btn-or'), function (x) { return !x.closest('.mcta'); }), seen = [];
+    var co2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var k = seen.indexOf(e.target); if (e.isIntersecting && k < 0) seen.push(e.target); if (!e.isIntersecting && k >= 0) seen.splice(k, 1); });
+      document.documentElement.classList.toggle('cta-on', seen.length > 0);
+      document.documentElement.classList.toggle('end-on', seen.some(function (x) { return x.closest('.final'); }));
+    }, { rootMargin: '-64px 0px 0px 0px' });
+    ctas.forEach(function (x) { co2.observe(x); });
+  }
   if (mc && hero) { var onS = function () { mc.classList.toggle('show', scrollY > hero.offsetHeight * .7 && scrollY + innerHeight < document.body.scrollHeight - 200); }; addEventListener('scroll', onS, { passive: true }); onS(); }
   // Our accountant is one switch for the whole page, on unless somebody turns it off: every card, chip and column shows
   // the price for its state. The page reads right with it on and no script; the choice is kept for the visit.

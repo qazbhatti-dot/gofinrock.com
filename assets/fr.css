@@ -2725,7 +2725,7 @@ main>section.hero:only-child{display:grid;align-items:center;min-height:min(62vh
    sat the clock on the curve. The phone element keeps only its shadow, in the
    same shape. */
 .phone{container-type:inline-size;padding:0!important;background:none!important;border-radius:12.5%/calc(12.5% * var(--ar,.462))!important}
-.phone>.screen{box-sizing:border-box;border:6px solid #0d0e14;border-width:2.8cqw;border-radius:26px!important;border-radius:12.5cqw!important}
+.phone>.screen{box-sizing:border-box;border:8px solid #0d0e14;border-width:4cqw;border-radius:26px!important;border-radius:12.5cqw!important}
 .final .phone,.ph-m .phone{--ar:.867;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
 .final .phone>.screen,.ph-m .phone>.screen{border-bottom-width:0;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
 @media(max-width:899px){.final .phone{--ar:1.026}}
@@ -2857,3 +2857,104 @@ main>section.hero:only-child{display:grid;align-items:center;min-height:min(62vh
  .fr-cp-x{color:#fff}
 }
 @media(max-width:759px) and (max-height:720px){.fr-cp-hero{padding:22px 22px 38px}}
+
+/* The hero's side phones are scenery: set back and out of focus, so the one in
+   front is the one read and no word on them is ever seen cut in half. */
+.fan3 .side .screen img{filter:blur(2.5px) brightness(.82) saturate(.9)}
+.fan3 .side{opacity:1}
+
+/* The chat's header bar, generous: a larger mark, a clear name and the line under it. */
+.fr-cp-head{min-height:68px;box-sizing:border-box;padding:12px 16px;gap:12px}
+.fr-cp-head .fr-cp-av{width:42px;height:42px}
+.fr-cp-head b{font-size:17px;letter-spacing:-.02em}
+.fr-cp-head span{font-size:12.5px}
+@media(max-width:759px){
+ .fr-cp-head{min-height:calc(70px + env(safe-area-inset-top,0px));padding:calc(10px + env(safe-area-inset-top,0px)) 8px 10px;gap:8px}
+ .fr-cp-head .fr-cp-av{width:40px;height:40px}
+ .fr-cp-head div>span{display:block}
+ /* On a phone the launcher says what it is: the mark and "Ask" in a speech-bubble pill, standing above the Start free bar, never in it. */
+ .fr-chat{width:auto;height:46px;padding:0 16px 0 5px;gap:8px;right:14px;border:0;border-radius:23px 23px 7px 23px}
+ .fr-chat .fr-chat-label{display:block;font-size:0}
+ .fr-chat .fr-chat-label::after{content:'Ask';font:700 15px/1 var(--disp);color:#fff}
+ .fr-chat-mark{width:36px;height:36px}
+ .mcta{padding-right:20px}
+ body:has(.mcta.show) .fr-chat{right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:55;box-shadow:0 14px 34px -8px rgba(20,18,47,.6),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.14)}
+}
+
+/* The last plain blocks, brought to the tour's standard (the owner, 3 Dec
+   2026: "many parts not wow factor"). Same words, same prices. */
+/* The home page's pricing teaser on a phone: the navy card, the three plans'
+   prices as pills from the live list, one button. */
+@media(max-width:759px){
+ .m-teaser{position:relative;overflow:hidden;isolation:isolate;gap:8px;padding:30px 20px 22px;border:0;border-radius:28px;color:#fff;background:radial-gradient(90% 60% at 80% 0%,rgba(124,131,255,.38) 0%,rgba(124,131,255,0) 70%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%);box-shadow:0 30px 60px -30px rgba(20,18,47,.6)}
+ .m-teaser .price{font-size:46px;color:#fff}
+ .m-teaser .price small{opacity:.6}
+ .m-teaser .per{color:rgba(255,255,255,.7);font-size:14px}
+ .mt-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+ .mt-pills span{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:12.5px;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap}
+ .mt-pills b{font:700 14px/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
+ .m-teaser .btn{margin-top:16px}
+}
+/* The chat's pill is docked in the Start free bar while the bar shows, so it never stands on the page's own content. */
+@media(max-width:759px){
+ .mcta{padding-right:106px}
+ body:has(.mcta.show) .fr-chat{right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:56;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+}
+/* Questions: each one a card that opens, the open one lifted, its answer easing in. */
+.faq details{margin-top:8px;padding:0 18px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:border-color .3s,box-shadow .3s}
+.faq details:first-of-type{margin-top:0}
+.faq summary{padding-left:0;padding-right:0}
+.faq summary::after{flex:0 0 30px;height:30px;font-weight:500;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s,color .3s}
+.faq details[open]{border-color:rgba(30,27,75,.22);box-shadow:0 26px 50px -34px rgba(30,27,75,.5)}
+.faq details[open]>:not(summary){animation:fr-faq .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes fr-faq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq details p,.faq details .a{padding-left:0}
+@media(hover:hover){.faq details:hover{border-color:rgba(30,27,75,.22)}}
+@media(prefers-reduced-motion:reduce){.faq details[open]>:not(summary){animation:none}}
+/* The closing band: the tour's navy and light, the phone lit from behind. */
+.final{background:radial-gradient(70% 50% at 50% 0%,rgba(124,131,255,.36) 0%,rgba(124,131,255,0) 70%),radial-gradient(50% 36% at 50% 100%,rgba(124,131,255,.22) 0%,rgba(124,131,255,0) 75%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%)}
+.final .phone{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -18px 90px -10px rgba(124,131,255,.5)}
+/* Cards that carry an icon: the icon on a tile of its own, as the menu's are. */
+.trust div{border-radius:22px}
+.trust [data-lucide],.trust div>svg,.nations div>svg,.nations [data-lucide]{box-sizing:border-box;width:40px;height:40px;padding:9px;border-radius:13px;color:#4338ca;background:rgba(67,56,202,.08);box-shadow:inset 0 0 0 1px rgba(67,56,202,.14)}
+@media(max-width:759px){.trust div{grid-template-columns:40px 1fr;align-items:center}.trust [data-lucide],.trust div>svg{margin-top:0}.trust p{grid-column:1/-1}}
+/* Numbered steps: each a card, its number on a navy tile. */
+.tl{gap:10px}
+.tli{grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:20px;background:#fff}
+.tli .num{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(165deg,#2a2668,#1e1b4b);color:#fff;font-size:16px;letter-spacing:0}
+@media(min-width:760px){.tli{padding:22px 26px;gap:20px}}
+.nations div>svg,.nations [data-lucide]{width:40px!important;height:40px!important}
+/* "Free" and "to start" are two words with a space between them. */
+.m-teaser .price small{margin-left:9px}
+
+/* A clean site (the owner, 3 Dec 2026): one Start free on screen, prices on
+   the pricing page, nothing said twice. */
+/* While a page's own Start free is in view the sticky bar slides away and the header's button steps aside. */
+html.cta-on .mcta,html.cta-on .mcta.show{transform:translateY(110%)!important}
+.mcta{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.hdr .cta{transition:opacity .3s}
+html.cta-on .hdr .cta{opacity:0;pointer-events:none}
+.fr-chat{transition:opacity .3s,bottom .3s cubic-bezier(.16,1,.3,1),transform .2s,box-shadow .2s}
+@media(max-width:759px){html.end-on .fr-chat{opacity:0;pointer-events:none}}
+/* The one price line a page carries, under its closing button. */
+.final .from{margin-top:16px;font-size:14.5px;color:rgba(255,255,255,.66)}
+.final .from span{font-weight:700;color:#fff}
+.final .from a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#fff}
+/* The home page's pricing card is the same card at every size, "to start" on a line of its own under "Free". */
+.m-teaser{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;isolation:isolate;gap:8px;max-width:560px;margin:36px auto 0;padding:36px 28px 28px;border:0;border-radius:30px;color:#fff;background:radial-gradient(90% 60% at 80% 0%,rgba(124,131,255,.38) 0%,rgba(124,131,255,0) 70%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%);box-shadow:0 30px 60px -30px rgba(20,18,47,.6)}
+.m-teaser .price{font-family:var(--disp);font-weight:700;font-size:56px;letter-spacing:-.045em;line-height:1;color:#fff}
+.m-teaser .price small{display:block;margin:8px 0 0;font:600 15px/1.2 Inter,sans-serif;letter-spacing:0;opacity:.62}
+.m-teaser .per{font-size:14.5px;color:rgba(255,255,255,.7)}
+.mt-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.mt-pills span{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:12.5px;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap}
+.mt-pills b{font:700 14px/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
+.m-teaser .btn{margin-top:18px;width:100%;max-width:340px}
+@media(max-width:759px){.m-teaser{margin-top:28px;padding:30px 20px 22px;border-radius:28px}.m-teaser .price{font-size:48px}.m-teaser .price small{margin-left:0}}
+/* Seven life areas on the home strip: seven across on a wide screen, four and three in the middle on a phone. */
+.areas{display:flex;flex-wrap:wrap;justify-content:center}
+.areas .ar{flex:0 0 calc(25% - 6px)}
+@media(min-width:760px){.areas .ar{flex-basis:calc(25% - 9px)}}
+@media(min-width:1040px){.areas .ar{flex:1 1 0}}
+/* On a phone the sticky bar is the Start free while it shows, so the header's own steps aside then too. */
+@media(max-width:759px){body:has(.mcta.show) .hdr .cta{opacity:0;pointer-events:none}html.cta-on body:has(.mcta.show) .hdr .cta{opacity:0}}
+@media(max-width:759px){html.pin .life-m .tour .steps .step{min-height:calc((100svh - 60px) * .38)}html.pin .life-m .tour .steps .step:last-child{min-height:calc(100svh - 60px)}}
