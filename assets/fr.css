@@ -1877,19 +1877,30 @@ h1,h2,h3{text-wrap:balance}
 html.acc-off .p-on{display:none!important}
 html.acc-off .p-off{display:revert!important}
 .acc-sw{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:14px;padding:8px 12px;border-radius:14px;border:1px solid rgba(30,27,75,.14);background:rgba(30,27,75,.05);font:600 14px/1.3 Inter,sans-serif;color:var(--ink2);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.plus-sw{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:14px;padding:8px 12px;border-radius:14px;border:1px solid rgba(30,27,75,.14);background:rgba(30,27,75,.05);font:600 14px/1.3 Inter,sans-serif;color:var(--ink2);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .acc-sw:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.plus-sw:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.acc-sw-k{flex:none;position:relative;width:42px;height:26px;border-radius:99px;background:rgba(21,22,26,.28);transition:background .2s}
 .acc-sw-k{flex:none;position:relative;width:42px;height:26px;border-radius:99px;background:rgba(21,22,26,.28);transition:background .2s}
 .acc-sw-k:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.acc-sw-k:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.16,1,.3,1)}
 .acc-sw[aria-checked="true"] .acc-sw-k{background:var(--ok)}
+.plus-sw[aria-checked="true"] .acc-sw-k{background:var(--ok)}
 .acc-sw[aria-checked="true"] .acc-sw-k:after{transform:translateX(16px)}
+.plus-sw[aria-checked="true"] .acc-sw-k:after{transform:translateX(16px)}
 .plan.hot .acc-sw{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}
+.plan.hot .plus-sw{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}
 .plan.hot .acc-sw[aria-checked="true"] .acc-sw-k{background:#22c55e}
+.plan.hot .plus-sw[aria-checked="true"] .acc-sw-k{background:#22c55e}
 .plan .acc-sw+.price{margin-top:14px}
+.plan .plus-sw+.price{margin-top:14px}
 .acc-tick{display:flex;gap:9px;align-items:flex-start;margin:18px 0 -10px;font-size:14px;font-weight:600;line-height:1.45}
 .acc-tick [data-lucide]{flex:none;width:15px;height:15px;margin-top:3px;color:var(--ok)}
 .plan.hot .acc-tick [data-lucide]{color:#6ee7a0}
 .tbl th .acc-sw{width:auto;max-width:260px;margin-top:10px;font-size:13.5px;text-transform:none;letter-spacing:0}
+.tbl th .plus-sw{width:auto;max-width:260px;margin-top:10px;font-size:13.5px;text-transform:none;letter-spacing:0}
 .cmp-m>.acc-sw{margin:0 0 12px;background:#fff}
+.cmp-m>.plus-sw{margin:0 0 12px;background:#fff}
 .acct{grid-template-columns:1fr}
 .acct .acct-fine{font-size:14px}
 /* On a phone the chat pill sits above the sticky bar while the bar is showing, never on its button. */
@@ -1901,7 +1912,9 @@ html.mtd-on .m-off{display:none!important}
 html.mtd-on .m-on{display:revert!important}
 html.mtd-on li.m-on{display:flex!important}
 .acc-sw-hero{display:inline-flex;width:auto;max-width:100%;margin:28px auto 0;padding:10px 20px 10px 12px;border-radius:99px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;font-size:15.5px;min-height:52px}
+.plus-sw-hero{display:inline-flex;width:auto;max-width:100%;margin:28px auto 0;padding:10px 20px 10px 12px;border-radius:99px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;font-size:15.5px;min-height:52px}
 .acc-sw-hero[aria-checked="true"] .acc-sw-k{background:#22c55e}
+.plus-sw-hero[aria-checked="true"] .acc-sw-k{background:#22c55e}
 .mtd-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-top:14px;border-radius:14px;background:rgba(255,255,255,.1)}
 .mtd-seg button{min-height:44px;border:0;border-radius:10px;background:transparent;font:600 13.5px/1.2 Inter,sans-serif;color:rgba(255,255,255,.78);cursor:pointer}
 .mtd-seg button[aria-pressed="true"]{background:#fff;color:var(--ink2);box-shadow:0 4px 12px rgba(0,0,0,.25)}
@@ -2001,12 +2014,20 @@ html.mtd-on li.m-on{display:flex!important}
 .wrap.phero{padding-bottom:clamp(28px,5vw,64px)}
 /* The accountant's switch is a slim row inside the card it changes. */
 .acc-sw{background:none!important;border:0!important;border-radius:0;padding:0;margin-top:12px;min-height:44px;gap:8px;font-size:14.5px}
+.plus-sw{background:none!important;border:0!important;border-radius:0;padding:0;margin-top:12px;min-height:44px;gap:8px;font-size:14.5px}
 .acc-sw>span{flex:1;min-width:0}
+.plus-sw>span{flex:1;min-width:0}
 .acc-sw em{font-style:normal;font-weight:500;opacity:.6}
+.plus-sw em{font-style:normal;font-weight:500;opacity:.6}
+.acc-sw-k{width:46px;height:28px}
 .acc-sw-k{width:46px;height:28px}
 .acc-sw-k:after{width:22px;height:22px}
+.acc-sw-k:after{width:22px;height:22px}
 .acc-sw[aria-checked="true"] .acc-sw-k:after{transform:translateX(18px)}
+.plus-sw[aria-checked="true"] .acc-sw-k:after{transform:translateX(18px)}
 .acc-sw[aria-checked="true"] .acc-sw-k,.plan.hot .acc-sw[aria-checked="true"] .acc-sw-k{background:#34c759}
+.plus-sw[aria-checked="true"] .acc-sw-k,.plan.hot .plus-sw[aria-checked="true"] .acc-sw-k{background:#34c759}
+.plan.hot .acc-sw-k{background:rgba(255,255,255,.28)}
 .plan.hot .acc-sw-k{background:rgba(255,255,255,.28)}
 .mtd-seg{margin-top:6px;background:rgba(255,255,255,.12);border-radius:12px}
 .mtd-seg button{min-height:44px;font-size:14px}
@@ -2028,8 +2049,11 @@ html.mtd-on li.m-on{display:flex!important}
  .plans.tabbed>.plan.sel li [data-lucide]{color:#fff;opacity:.85}
  .plans.tabbed>.plan.sel .btn{background:var(--or);color:#140d02;border:0}
  .plans.tabbed>.plan.sel .acc-sw{color:#fff}
+ .plans.tabbed>.plan.sel .plus-sw{color:#fff}
+ .plans.tabbed>.plan.sel .acc-sw-k{background:rgba(255,255,255,.28)}
  .plans.tabbed>.plan.sel .acc-sw-k{background:rgba(255,255,255,.28)}
  .plans.tabbed>.plan.sel .acc-sw[aria-checked="true"] .acc-sw-k{background:#34c759}
+ .plans.tabbed>.plan.sel .plus-sw[aria-checked="true"] .acc-sw-k{background:#34c759}
  .plans.tabbed>.plan .price{font-size:52px}
  /* The comparison's plan names wrap; nothing scrolls sideways or is cut off. */
  .cmp-m .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0 0 12px;-webkit-mask-image:none;mask-image:none}
@@ -2052,14 +2076,21 @@ html.mtd-on li.m-on{display:flex!important}
  #plans{padding-top:4px!important}
  .hero:has(>.phero) .wrap.phero{padding-top:36px;padding-bottom:24px}
  .acc-sw{font-size:14px}
+ .plus-sw{font-size:14px}
  .acc-sw>span{white-space:nowrap}
+ .plus-sw>span{white-space:nowrap}
  .fr-chat{border:1px solid rgba(30,27,75,.12)}
 }
 .acc-sw{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:1px;align-items:center;text-align:left}
+.plus-sw{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:1px;align-items:center;text-align:left}
 .acc-sw>span{grid-column:1;white-space:normal}
+.plus-sw>span{grid-column:1;white-space:normal}
 .acc-sw em{grid-column:1;grid-row:2;font-size:13px}
+.plus-sw em{grid-column:1;grid-row:2;font-size:13px}
 .acc-sw em:after{content:" a month"}
+.plus-sw em:after{content:" a month"}
 .acc-sw .acc-sw-k{grid-column:2;grid-row:1/span 2}
+.plus-sw .acc-sw-k{grid-column:2;grid-row:1/span 2}
 .once:not(:has(.rows)){grid-template-columns:1fr}
 @media(max-width:759px){
  /* While the sticky bar shows, the chat is a small icon docked at its right end, beside the one button. */
@@ -2140,3 +2171,443 @@ html.has-chat .chatbox{margin-top:28px}
 }
 /* The menu's button is dark ink on orange like every other, not the menu links' white. */
 .sheet a.btn-or{color:#140d02}
+
+/* On a phone the tour is one pinned scene (the owner, 3 Dec 2026): a navy
+   card held on the screen for a screen of scroll per step. The step's words
+   stand at the top of the card, where nothing can cover them, and the phone
+   rises from the card's foot under them, its screens moving up one at a time
+   like a reel. Five bars across the top say which of the five it is, and the
+   next one fills as the scroll walks toward it. The scroll is the reader's
+   own: nothing snaps or holds it, a step is a short stretch of it, so a flick
+   passes the whole tour like any other section, a bar tapped goes to its
+   step, and Skip goes past the lot. The steps themselves stay in the page as
+   the lengths the scroll walks through, read by a screen reader and seen by
+   nobody, so nothing scrolls under the card. */
+.tour .stage .cap,.tour .stage .thead{display:none}
+@media(max-width:759px){
+ html.pin,html.pin body{overflow-x:clip!important}
+ html.pin .tour{display:block;position:relative;margin-top:28px;--cap:150px;--foot:calc(82px + env(safe-area-inset-bottom,0px))}
+ html.pin .tour .ph-m{display:none!important}
+ html.pin .tour .stage{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;position:sticky;top:60px;z-index:2;height:calc(100svh - 60px);margin:0 -10px;padding:22px 20px var(--foot);overflow:clip;pointer-events:none;
+  background:radial-gradient(90% 46% at 50% 0%,rgba(124,131,255,.34) 0%,rgba(124,131,255,0) 70%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%);
+  -webkit-clip-path:inset(8px 0 var(--foot) 0 round 30px);clip-path:inset(8px 0 var(--foot) 0 round 30px)}
+ html.pin .tour .stage .thead{display:flex;align-items:center;gap:14px;width:100%;flex:0 0 auto;pointer-events:auto}
+ html.pin .tour .bars{display:flex;gap:5px;flex:1 1 auto}
+ /* A bar is a button for its step, three pixels to look at and forty-four to touch. */
+ html.pin .tour .bars button{position:relative;flex:1;height:3px;padding:0;border:0;border-radius:2px;background:rgba(255,255,255,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
+ html.pin .tour .bars button::before{content:'';position:absolute;left:-2.5px;right:-2.5px;top:-21px;bottom:-21px}
+ html.pin .tour .bars button::after{content:'';position:absolute;inset:0;border-radius:2px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--f,0))}
+ html.pin .tour .tskip{position:relative;flex:0 0 auto;height:28px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:rgba(255,255,255,.86);font:600 12.5px/1 Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ html.pin .tour .tskip::before{content:'';position:absolute;inset:-8px -6px}
+ html.pin .tour .tskip:active{background:rgba(255,255,255,.2)}
+ html.pin .tour .stage .cap{display:block;flex:0 0 var(--cap);width:100%;margin-top:14px;text-align:left;transition:opacity .28s,transform .5s cubic-bezier(.16,1,.3,1)}
+ html.pin .tour .cap.out{opacity:0;transform:translateY(calc(var(--d,1) * -16px));transition:opacity .16s,transform .18s ease-in}
+ html.pin .tour .cap.pre{opacity:0;transform:translateY(calc(var(--d,1) * 20px));transition:none}
+ html.pin .tour .cap .n{margin:0;font:700 12px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+ html.pin .tour .cap h3{margin:10px 0 0;font-size:23px;line-height:1.1;color:#fff}
+ html.pin .tour .cap p:not(.n){margin:8px 0 0;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.72)}
+ html.pin .tour .stage .phone{flex:0 0 auto;margin-top:16px;width:max(54vw,calc((100svh - 60px - var(--foot) - var(--cap) - 70px) * .5));max-width:calc(100% - 24px);--pr:34px;--pp:7px;transform:none;animation:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -18px 80px -10px rgba(124,131,255,.45)}
+ html.pin .tour .stage .screen img{opacity:1;transform:translateY(101%);transition:transform .8s cubic-bezier(.65,0,.2,1)}
+ html.pin .tour .stage .screen img.up{transform:translateY(-101%)}
+ html.pin .tour .stage .screen img.on{transform:none}
+ html.pin .tour .steps{margin-top:calc(60px - 100svh)}
+ html.pin .tour .steps .step{min-height:calc((100svh - 60px) * .62);padding:0!important;border:0!important;opacity:0!important;pointer-events:none}
+ html.pin .tour .steps .step:last-child{min-height:calc(100svh - 60px)}
+}
+@media(max-width:759px) and (min-height:760px){
+ html.pin .tour{--cap:210px}
+ html.pin .tour .cap h3{font-size:27px;margin-top:12px}
+ html.pin .tour .cap p:not(.n){font-size:15.5px;margin-top:10px}
+}
+@media(max-width:759px) and (prefers-reduced-motion:reduce){
+ html.pin .tour .stage .screen img{transition:none;opacity:0;transform:none}
+ html.pin .tour .stage .screen img.up{transform:none}
+ html.pin .tour .stage .screen img.on{opacity:1}
+ html.pin .tour .cap,html.pin .tour .cap.out,html.pin .tour .cap.pre{transition:none;transform:none}
+}
+
+/* The menu on a phone (the owner, 3 Dec 2026): it opens out of its own
+   button, a circle of the app's navy growing from the burger until it is the
+   screen, the burger's two bars crossing into the close mark as it goes. What
+   it holds arrives a piece at a time: the next tax return counted down, then
+   each page as a tile with its own colour, its picture and its own headline,
+   the checker as a wide row, the smaller pages as quiet words, and Sign in
+   beside Start free held at the foot where a thumb rests, so the header's own
+   Start free steps aside while it is open. */
+@media(max-width:1039px){
+ .burger{position:relative;transition:background .3s,border-color .3s}
+ .burger>*{display:none}
+ .burger::before,.burger::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;border-radius:2px;background:#fff;transition:transform .5s cubic-bezier(.5,-.2,.2,1.4)}
+ .burger::before{transform:translateY(-3.5px)}
+ .burger::after{transform:translateY(3.5px)}
+ .burger[aria-expanded=true]{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22)}
+ .burger[aria-expanded=true]::before{transform:rotate(45deg)}
+ .burger[aria-expanded=true]::after{transform:rotate(-45deg)}
+ .burger:focus:not(:focus-visible){outline:none;box-shadow:none}
+
+ .hdr .sheet{display:flex;flex-direction:column;opacity:1;transform:none;pointer-events:none;overflow:hidden;padding:calc(60px + env(safe-area-inset-top,0px)) 0 0;
+  background:radial-gradient(90% 40% at 50% 0%,rgba(124,131,255,.32) 0%,rgba(124,131,255,0) 72%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%);
+  -webkit-clip-path:circle(0px at var(--bx,calc(100% - 42px)) var(--by,30px));clip-path:circle(0px at var(--bx,calc(100% - 42px)) var(--by,30px));
+  visibility:hidden;transition:clip-path .45s cubic-bezier(.5,0,.75,0),-webkit-clip-path .45s cubic-bezier(.5,0,.75,0),visibility 0s .45s}
+ .hdr .sheet.open{pointer-events:auto;visibility:visible;-webkit-clip-path:circle(var(--br,150vmax) at var(--bx,calc(100% - 42px)) var(--by,30px));clip-path:circle(var(--br,150vmax) at var(--bx,calc(100% - 42px)) var(--by,30px));transition:clip-path .7s cubic-bezier(.45,0,.15,1),-webkit-clip-path .7s cubic-bezier(.45,0,.15,1),visibility 0s}
+ /* A slow light behind the tiles, so the sheet is never a still picture. */
+ .hdr .sheet::before{content:'';position:absolute;left:-30%;right:-30%;top:34%;height:60%;pointer-events:none;background:radial-gradient(closest-side,rgba(124,131,255,.22),rgba(124,131,255,0));animation:fr-mnu-drift 14s ease-in-out infinite alternate}
+ @keyframes fr-mnu-drift{from{transform:translate3d(-12%,-6%,0) scale(1)}to{transform:translate3d(14%,10%,0) scale(1.15)}}
+
+ .sheet .mnu{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 16px 18px;-webkit-mask-image:linear-gradient(transparent 0,#000 12px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(transparent 0,#000 12px,#000 calc(100% - 22px),transparent 100%)}
+ .sheet .mnu::-webkit-scrollbar{display:none}
+ .sheet .mnu>*,.sheet .acts{max-width:520px;margin-left:auto;margin-right:auto}
+
+ .sheet .tk,.sheet .mi,.sheet .mo{opacity:0;transform:translateY(22px) scale(.96);transition:opacity .2s,transform 0s .45s}
+ .sheet.open .tk,.sheet.open .mi,.sheet.open .mo{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(.24s + var(--i,0) * .045s)}
+ .sheet.open .mo{transition-delay:.66s}
+
+ .sheet .tk{display:flex;align-items:center;gap:9px;margin-top:2px;margin-bottom:10px;padding:0 6px;font:600 13px/1 Inter,sans-serif;color:rgba(255,255,255,.66)}
+ .sheet .tk i{position:relative;flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#5fdc8f}
+ .sheet .tk i::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #5fdc8f;opacity:0;animation:fr-mnu-ping 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+ @keyframes fr-mnu-ping{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}
+ .sheet .tk b{margin-left:auto;font:700 13px/1 var(--disp);font-variant-numeric:tabular-nums;color:#fff;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+ .sheet .tk[hidden]{display:none}
+
+ .sheet .mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .hdr .sheet .mi{position:relative;display:flex;flex-direction:column;padding:13px;border:0;border-radius:22px;font-family:Inter,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;color:#fff;
+  background:radial-gradient(120% 95% at 0% 0%,rgba(var(--c),.20) 0%,rgba(var(--c),0) 64%),rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.085),inset 0 1px 0 rgba(255,255,255,.07);-webkit-tap-highlight-color:transparent}
+ .hdr .sheet .mi:active{transform:scale(.965);transition:transform .15s;background:radial-gradient(120% 95% at 0% 0%,rgba(var(--c),.30) 0%,rgba(var(--c),0) 70%),rgba(255,255,255,.09)}
+ .sheet .mi .ic{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;color:rgb(var(--c));background:rgba(var(--c),.16);box-shadow:inset 0 0 0 1px rgba(var(--c),.26)}
+ .sheet .mi .ic svg{width:19px;height:19px}
+ .sheet .mi>span{display:block;margin-top:auto;padding-top:10px;min-width:0}
+ .sheet .mi b{display:block;font:700 16.5px/1.15 var(--disp);letter-spacing:-.03em;color:#fff;white-space:nowrap}
+ .sheet .mi.w b{font-size:17.5px}
+ .sheet .mi small{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.60)}
+ /* The corner mark that says a tile leads somewhere. */
+ .sheet .mi::after{content:'';position:absolute;top:13px;right:12px;width:18px;height:18px;opacity:.38;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E") center/contain no-repeat}
+ .sheet .mi.w{grid-column:1/-1;flex-direction:row;align-items:center;gap:13px;padding:13px}
+ .sheet .mi.w>span{margin-top:0;padding-top:0}
+ .sheet .mi.w small{margin-top:3px}
+ .sheet .mi.w::after{top:50%;right:16px;margin-top:-9px;transform:rotate(45deg)}
+ /* The page you are on: its tile lit in its own colour, a dot where the arrow was. */
+ .hdr .sheet .mi[aria-current=page]{background:radial-gradient(130% 110% at 0% 0%,rgba(var(--c),.34) 0%,rgba(var(--c),.06) 70%),rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(var(--c),.42),0 12px 34px -16px rgba(var(--c),.5)}
+ .sheet .mi[aria-current=page]::after{top:19px;right:18px;margin:0;width:8px;height:8px;opacity:1;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 12px rgba(var(--c),.8);transform:none}
+ .sheet .mi.w[aria-current=page]::after{top:50%;margin-top:-4px}
+
+ .sheet .mo{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px;padding:0 6px}
+ .hdr .sheet .mo a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;font-family:Inter,sans-serif;font-size:14.5px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.62)}
+ .hdr .sheet .mo a[aria-current=page]{color:#fff}
+
+ .sheet .acts{position:relative;flex:0 0 auto;display:flex;gap:10px;width:100%;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));opacity:0;transform:translateY(26px);transition:opacity .2s,transform 0s .45s}
+ .sheet.open .acts{opacity:1;transform:none;transition:opacity .5s .55s,transform .8s cubic-bezier(.16,1,.3,1) .55s}
+ .hdr .sheet .acts .btn{flex:1 1 0;min-height:54px;margin:0;padding:0 12px;border:0;justify-content:center;border-radius:16px;font-family:Inter,sans-serif;font-size:16px;font-weight:700;letter-spacing:0}
+ .hdr .sheet .acts .btn-gl{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff}
+ .hdr .sheet .acts .btn-or{color:#140d02;box-shadow:0 14px 34px -12px rgba(246,146,26,.75)}
+ .hdr:has(.sheet.open) .cta{opacity:0;pointer-events:none}
+ /* The assistant's button would sit on Start free. */
+ body.lock .fr-chat{opacity:0;pointer-events:none}
+ /* The open menu stops the page scrolling behind it, which unpins a sticky
+    header, so the header is held at the top while the menu is open. */
+ .hdr:has(.sheet.open){position:fixed;top:0;left:0;right:0}
+}
+/* A short phone: the tiles close up, so the pages and the checker all stand
+   above the two buttons with nothing to scroll for but the quiet words. */
+@media(max-width:1039px) and (max-height:700px){
+ .sheet .mnu{padding-top:4px}
+ .sheet .tk{margin-bottom:8px}
+ .sheet .tk b{padding:5px 9px}
+ .sheet .mg{gap:8px}
+ .hdr .sheet .mi{padding:10px 12px;border-radius:19px}
+ .sheet .mi .ic{width:30px;height:30px;border-radius:10px}
+ .sheet .mi .ic svg{width:16px;height:16px}
+ .sheet .mi>span{padding-top:7px}
+ .sheet .mi b{font-size:15.5px}
+ .sheet .mi small{margin-top:2px;font-size:12px;line-height:1.25}
+ .sheet .mi.w{padding:9px 12px;gap:11px}
+ .sheet .mi.w .ic{width:34px;height:34px}
+ .sheet .mi.w>span{padding-top:0}
+ .sheet .mi.w b{font-size:16px}
+ .sheet .mi::after{top:10px;right:10px;width:16px;height:16px}
+ .sheet .mi.w::after{margin-top:-8px;right:14px}
+ .sheet .mo{margin-top:10px}
+ .sheet .acts{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .hdr .sheet .acts .btn{min-height:50px}
+}
+@media(max-width:1039px) and (prefers-reduced-motion:reduce){
+ .hdr .sheet,.hdr .sheet.open{-webkit-clip-path:none;clip-path:none;opacity:0;transition:opacity .2s,visibility 0s .2s}
+ .hdr .sheet.open{opacity:1;transition:opacity .2s,visibility 0s}
+ .hdr .sheet::before,.sheet .tk i::after{animation:none}
+ .sheet .tk,.sheet .mi,.sheet .mo,.sheet .acts,.sheet.open .tk,.sheet.open .mi,.sheet.open .mo,.sheet.open .acts{transform:none;transition:opacity .2s;transition-delay:0s}
+ .burger::before,.burger::after{transition:none}
+}
+/* On a phone the page hides what runs off its side by clipping it, never by
+   overflow hidden on the body: that makes the body a scroll box of its own,
+   and then the header no longer stays at the top, so a menu opened halfway
+   down a page had no logo and no close button over it. */
+@media(max-width:1039px){html,body{overflow-x:clip!important}}
+/* My Life's card on the pricing page carries its own switch, as the business
+   plans carry the accountant's: off it is My Life Free, on it is My Life Plus
+   with its price and what it adds (the owner, 3 Dec 2026: the paid version
+   was a line at the foot of the free one). */
+.plan .lp-on{display:none!important}
+.plan[data-plus="1"] .lp-on{display:revert!important}
+.plan[data-plus="1"] li.lp-on,.plan[data-plus="1"] a.lp-on{display:flex!important}
+.plan[data-plus="1"] .lp-off{display:none!important}
+.plus-sw[aria-checked="true"] .acc-sw-k{background:var(--ok)}
+.plus-sw[aria-checked="true"] .acc-sw-k:after{transform:translateX(16px)}
+/* Extras on the pricing page: what costs more, and only when the work is there
+   (the owner, 3 Dec 2026). Three quiet tiles under the plans, one column on a
+   phone, three across from a tablet's landscape up. */
+.extras{margin-top:28px}
+.extras h3{font:700 18px/1.2 var(--disp);letter-spacing:-.01em;color:var(--ink);margin:0 0 12px}
+.ex-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.ex-grid{grid-template-columns:repeat(3,1fr)}}
+.ex{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:#fff}
+.ex>i,.ex>svg{flex:0 0 auto;width:20px;height:20px;margin-top:2px;color:#4338ca}
+.ex p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+.ex p>b{display:block;margin-bottom:2px;font-size:15px;color:var(--ink)}
+.ex p span b{color:var(--ink2);white-space:nowrap}
+/* The extras belong to the business plans, so on a phone, where the plans are
+   tabs, they show under Trade & lets and Company and never under My Life. */
+#plans:has(.plans.tabbed>.plan[data-plan="life"].sel) .extras{display:none}
+
+/* ===== The whole site in the tour's language (the owner, 3 Dec 2026). =====
+   Everything below finishes the other pages to the standard of the menu and
+   the home tour: one way for a section to arrive, the picture beside the words
+   set on the tour's own navy card, and each size of screen given a layout of
+   its own, where a tablet had been shown a stretched phone. */
+
+/* How a section arrives. One movement everywhere: a short rise as it comes
+   into view, once, a group of cards one after another. It is played by fr.js
+   as the reader's own scroll brings a block in and never holds the scroll.
+   The block gives the classes back when it has landed, so a card's own hover
+   keeps its own timing. Somebody who asked for less motion is shown the page
+   whole. */
+html.js .rv{transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);animation:none}
+html.js .rv.now{transition:none!important}
+@media(prefers-reduced-motion:reduce){html.js .rv,html.js .rv.in{opacity:1;transform:none;transition:none}}
+
+/* The picture beside the words. The phone stands on the tour's navy card and
+   rises from its foot as the block comes into view, the words following a
+   line at a time; while the block crosses the screen the phone drifts a
+   little against the card, where the browser can tie that to the scroll. */
+.zz-ph{position:relative;align-items:flex-start;overflow:hidden;isolation:isolate;height:clamp(330px,88vw,400px);padding:30px 16px 0;border-radius:30px;
+ background:radial-gradient(90% 50% at 50% 0%,rgba(124,131,255,.34) 0%,rgba(124,131,255,0) 70%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%)}
+.zz.flip .zz-ph{background:radial-gradient(80% 50% at 82% 0%,rgba(124,131,255,.34) 0%,rgba(124,131,255,0) 70%),linear-gradient(195deg,#05041a 0%,#0d0b26 52%,#1a1745 100%)}
+.zz-ph::after{content:'';position:absolute;left:0;right:0;bottom:0;height:72px;z-index:1;pointer-events:none;background:linear-gradient(rgba(5,4,26,0),rgba(5,4,26,.5))}
+.zz-ph .phone{flex:0 0 auto;width:min(232px,66%);--pr:36px;--pp:7px;padding:var(--pp);border-radius:var(--pr);-webkit-mask-image:none;mask-image:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 60px -24px rgba(0,0,0,.6)}
+.zz-ph .screen{aspect-ratio:780/1688;border-radius:calc(var(--pr) - var(--pp))}
+@media(max-width:759px){
+ .zz{gap:20px;padding:28px 0;border-top:0}
+ .zz-ph{margin:0 -4px}
+}
+@media(min-width:700px){
+ .zz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;padding:28px 0;border-top:0}
+ .zz .zz-ph{order:0}
+ .zz.flip .zz-copy{order:2}
+ .zz-ph{height:clamp(400px,54vw,440px);padding-top:38px;border-radius:32px}
+ .zz-ph .phone{width:min(236px,72%)}
+ .zzs{gap:8px;margin-top:40px}
+}
+@media(min-width:700px) and (max-width:899px){
+ .zz h3{font-size:28px}
+ .zz-copy>p:not(.n){font-size:16px}
+}
+@media(min-width:900px){
+ .zz{gap:64px;padding:36px 0}
+ .zz-ph{height:clamp(440px,40vw,540px);padding-top:48px;border-radius:36px}
+ .zz-ph .phone{width:min(288px,60%);--pr:42px;--pp:8px}
+ .zzs{gap:16px;margin-top:56px}
+}
+html.js .zz.rv{opacity:1;transform:none}
+html.js .zz.rv .zz-ph{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+html.js .zz.rv .zz-ph .phone{transform:translateY(32%);transition:transform 1.3s cubic-bezier(.16,1,.3,1) .1s}
+html.js .zz.rv .zz-copy>*{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(.12s + var(--i,0) * .07s)}
+.zz-copy>:nth-child(2){--i:1}.zz-copy>:nth-child(3){--i:2}.zz-copy>:nth-child(4){--i:3}.zz-copy>:nth-child(n+5){--i:4}
+html.js .zz.rv.in .zz-ph,html.js .zz.rv.in .zz-ph .phone,html.js .zz.rv.in .zz-copy>*{opacity:1;transform:none}
+html.js .zz.rv.now .zz-ph,html.js .zz.rv.now .zz-ph .phone,html.js .zz.rv.now .zz-copy>*{transition:none}
+@media(hover:hover){.zz-ph .phone{transition:transform .6s cubic-bezier(.16,1,.3,1)}html.js .zz.rv.in .zz-ph:hover .phone{transform:translateY(-10px);transition:transform .6s cubic-bezier(.16,1,.3,1)}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .zz-ph .phone{animation:fr-zz-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ @keyframes fr-zz-drift{from{translate:0 22px}to{translate:0 -34px}}
+}}
+@media(prefers-reduced-motion:reduce){
+ html.js .zz.rv .zz-ph,html.js .zz.rv .zz-ph .phone,html.js .zz.rv .zz-copy>*{opacity:1;transform:none;transition:none}
+}
+
+/* A tablet is given the desktop's tour: the phone held beside the words, its
+   screen changing as each step comes past, where it had been shown the
+   phone's older list with a picture under every step. */
+@media(min-width:760px) and (max-width:1039px){
+ .tour{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:40px;margin-top:8px}
+ .tour .stage{display:flex;order:2;position:sticky;top:64px;height:calc(100vh - 64px);align-items:center;justify-content:center}
+ .tour .stage .phone{width:min(300px,100%,calc((100vh - 150px) * .44))}
+ .tour .stage .screen img{opacity:0;transform:scale(1.03);transition:opacity .55s,transform .8s cubic-bezier(.16,1,.3,1)}
+ .tour .stage .screen img.on{opacity:1;transform:none}
+ .tour .steps{order:1}
+ .tour .steps .step{min-height:min(64vh,620px);display:flex;flex-direction:column;justify-content:center;padding:0;border:0;opacity:.28;transition:opacity .45s}
+ .tour .steps .step.on{opacity:1}
+ .tour .steps .step:first-child{padding-top:0}
+ .tour .ph-m{display:none}
+ .tour .step h3{font-size:clamp(28px,3.6vw,36px)}
+ .tour .step p{font-size:16.5px}
+}
+
+/* The four facts under a hero stand two and two on a tablet, never a column
+   down one side of a wide screen. */
+@media(min-width:600px) and (max-width:899px){
+ .facts .wrap{grid-template-columns:1fr 1fr!important;gap:16px 28px}
+}
+
+/* The footer has three lists, so it has three columns: beside the name on a
+   wide screen, under it on a tablet. */
+@media(min-width:760px) and (max-width:899px){.foot .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}}
+@media(min-width:900px){.foot .cols{grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:32px 40px}}
+
+/* Fingers. Everything a tablet or a phone can tap is 44 pixels to touch,
+   whatever size it is to look at. */
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.dots button{position:relative}
+.dots button::before{content:'';position:absolute;left:-4px;right:-4px;top:-20px;bottom:-20px}
+.swap-more{min-height:44px;padding-bottom:0;border-bottom:0;background:linear-gradient(var(--or),var(--or)) 0 calc(100% - 7px)/100% 2px no-repeat}
+p>a[style*="font-weight:700"]:only-child{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:760px) and (max-width:1039px){
+ .hdr .cta{min-height:44px}
+ .foot a{min-height:44px;display:flex;align-items:center;padding:0}
+ .foot .soc a{display:inline-flex}
+ .foot .legal a,.foot .legal .foot-cc{min-height:44px}
+}
+
+/* Why one app, on a wide screen: the headline in two lines beside the film,
+   where a narrow column had broken it into four. */
+@media(min-width:1040px){
+ .why-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+ .why h2.big{font-size:clamp(40px,3.9vw,54px)}
+}
+
+/* One quote stands in the middle at a width that reads, with its note under it. */
+.quotes:not(:has(>.qt~.qt)){max-width:720px;margin-left:auto;margin-right:auto;grid-template-columns:1fr}
+
+/* A film beside words keeps inside a tablet's width. */
+@media(min-width:900px) and (max-width:1099px){.filmrow{gap:40px}.vphone{width:min(260px,30vw)}}
+
+/* Your whole life, in one app (My Life; the owner, 3 Dec 2026). Everything My
+   Life holds, on the tour's navy: each area a tile in its own colour, and one
+   phone whose screen moves up to the area chosen, as the tour's does. It walks
+   through the areas by itself while it is on the screen, a line along the
+   chosen tile showing how long it has, and stops for good the moment anybody
+   picks one. On a phone the tiles are a row to swipe, with the chosen one's
+   line of words under it. Nothing here touches the page's scroll. */
+.life{position:relative;overflow:clip;padding-bottom:0;color:#fff;background:radial-gradient(70% 44% at 80% 0%,rgba(124,131,255,.30) 0%,rgba(124,131,255,0) 70%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%)}
+.life .eyebrow{color:var(--or)}
+.life h2.big{color:#fff}
+.life-g{display:grid;gap:26px}
+.life-l{min-width:0}
+.life-tabs{position:relative;display:flex;gap:8px;margin:26px -20px 0;padding:2px 20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.life-tabs::-webkit-scrollbar{display:none}
+.lt{position:relative;overflow:hidden;flex:0 0 auto;scroll-snap-align:center;display:flex;align-items:center;gap:10px;min-height:48px;margin:0;padding:6px 16px 6px 6px;border:0;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);color:#fff;font:600 14.5px/1.2 Inter,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s,box-shadow .3s,transform .2s}
+.lt:active{transform:scale(.97)}
+.lt .ic,.ar .ic,.grew .ic{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:rgb(var(--c));background:rgba(var(--c),.16);box-shadow:inset 0 0 0 1px rgba(var(--c),.26)}
+.lt .ic svg,.lt .ic [data-lucide],.ar .ic svg,.ar .ic [data-lucide],.grew .ic svg{width:18px;height:18px}
+.lt b{display:block;font-weight:600}
+.lt small{display:none}
+.lt[aria-selected=true]{background:radial-gradient(130% 110% at 0% 0%,rgba(var(--c),.34) 0%,rgba(var(--c),.06) 70%),rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(var(--c),.42),0 12px 34px -16px rgba(var(--c),.5)}
+.lt::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:rgb(var(--c));transform-origin:0 50%;transform:scaleX(0)}
+.life.auto .lt[aria-selected=true]::after{animation:fr-life-bar 3.6s linear forwards}
+@keyframes fr-life-bar{to{transform:scaleX(1)}}
+.life-cap{min-height:3em;margin-top:16px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.72)}
+.life-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;height:clamp(380px,104vw,470px);-webkit-clip-path:inset(-120px -120px 0 -120px);clip-path:inset(-120px -120px 0 -120px)}
+.life-stage::after{content:'';position:absolute;left:0;right:0;bottom:0;height:80px;pointer-events:none;background:linear-gradient(rgba(26,23,69,0),rgba(20,18,58,.7))}
+.life-stage .phone{flex:0 0 auto;width:min(270px,70vw);--pr:40px;--pp:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -18px 80px -10px rgba(124,131,255,.45)}
+.life-stage .screen img{opacity:1;transform:translateY(101%);transition:transform .8s cubic-bezier(.65,0,.2,1)}
+.life-stage .screen img.up{transform:translateY(-101%)}
+.life-stage .screen img.on{transform:none}
+@media(min-width:760px){
+ .life-g{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:stretch}
+ .life-l{padding-bottom:clamp(64px,8vw,112px)}
+ .life-tabs{display:grid;grid-template-columns:1fr;gap:8px;margin:30px 0 0;padding:0;overflow:visible}
+ .lt{gap:13px;min-height:62px;padding:10px 16px 10px 12px;border-radius:18px;font-size:15.5px}
+ .lt .ic{border-radius:12px}
+ .lt b{font:700 16px/1.2 var(--disp);letter-spacing:-.02em}
+ .lt small{display:block;margin-top:3px;font-size:13px;font-weight:500;line-height:1.35;color:rgba(255,255,255,.60)}
+ .life-cap{display:none}
+ .life-stage{height:auto;min-height:520px}
+ .life-stage .phone{position:absolute;top:8px;left:50%;margin-left:calc(min(310px,88%) / -2);width:min(310px,88%)}
+}
+@media(min-width:1040px){
+ .life-g{gap:64px}
+ .life-tabs{grid-template-columns:1fr 1fr;gap:10px}
+ .lt{flex-direction:column;align-items:flex-start;gap:0;min-height:128px;padding:14px;border-radius:22px}
+ .lt>span{margin-top:auto;padding-top:12px}
+ .lt b{font-size:17px}
+ .life-stage .phone{width:min(340px,84%);margin-left:calc(min(340px,84%) / -2);top:0}
+}
+@media(hover:hover){.lt:hover{background:rgba(255,255,255,.10)}.lt[aria-selected=true]:hover{background:radial-gradient(130% 110% at 0% 0%,rgba(var(--c),.34) 0%,rgba(var(--c),.06) 70%),rgba(255,255,255,.07)}}
+@media(prefers-reduced-motion:reduce){.life-stage .screen img{transition:none;transform:none;opacity:0}.life-stage .screen img.up{transform:none}.life-stage .screen img.on{opacity:1}.life.auto .lt[aria-selected=true]::after{animation:none}}
+
+/* The same areas as a row of tiles on the home page, each one a way in to
+   My Life. */
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px}
+.ar{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:92px;padding:14px 4px 12px;border-radius:20px;background:#fff;border:1px solid var(--line);color:var(--ink2);text-align:center;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,border-color .3s;-webkit-tap-highlight-color:transparent}
+.ar .ic{--c:67,56,202;border-radius:12px;background:rgba(67,56,202,.08);box-shadow:inset 0 0 0 1px rgba(67,56,202,.14)}
+.ar b{font:700 12.5px/1.2 var(--disp);letter-spacing:-.02em}
+.nb{white-space:nowrap}
+.ar:active{transform:scale(.96)}
+@media(hover:hover){.ar:hover{color:var(--ink2);transform:translateY(-3px);border-color:rgba(30,27,75,.22);box-shadow:0 18px 40px rgba(15,23,42,.10)}}
+.areas-more{margin-top:14px}
+@media(min-width:760px){.areas{gap:12px;margin-top:40px}.ar{min-height:112px;padding:20px 8px 16px;border-radius:22px}.ar b{font-size:15px}.ar .ic{width:42px;height:42px;border-radius:14px}.areas-more{margin-top:22px}}
+@media(min-width:1040px){.areas{grid-template-columns:repeat(8,minmax(0,1fr))}}
+
+/* Gift cards on the home page: the tour's navy card, the three screens fanned
+   at its foot, three steps and the one line about rewards. */
+.gift{position:relative;overflow:hidden;isolation:isolate;display:grid;gap:8px;padding:36px 22px 0;border-radius:30px;color:#fff;background:radial-gradient(80% 46% at 78% 0%,rgba(124,131,255,.34) 0%,rgba(124,131,255,0) 70%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%)}
+.gift .eyebrow{color:var(--or)}
+.gift h2.big{color:#fff;font-size:clamp(32px,4.6vw,52px);line-height:1.02}
+.gsteps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px}
+.gsteps li{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font:700 17px/1.2 var(--disp);letter-spacing:-.02em}
+.gsteps b{flex:0 0 auto;font:700 12px/1 var(--disp);letter-spacing:.14em;color:rgba(255,255,255,.55)}
+.grew{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:15.5px;line-height:1.45;color:rgba(255,255,255,.78)}
+.grew .ic{--c:143,149,255;border-radius:12px}
+.gfan{--pw:clamp(160px,44vw,230px);height:calc(var(--pw)*1.42);margin-top:30px;max-width:520px}
+.gfan .phone{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -18px 80px -10px rgba(124,131,255,.45)}
+.gift::after{content:'';position:absolute;left:0;right:0;bottom:0;height:80px;z-index:3;pointer-events:none;background:linear-gradient(rgba(5,4,26,0),rgba(5,4,26,.55))}
+html.js .gift.rv:not(.in) .gfan .l,html.js .gift.rv:not(.in) .gfan .r{transform:translateX(-50%) scale(.84)}
+.gfan .phone{transition:transform 1.1s cubic-bezier(.16,1,.3,1) .15s}
+@media(min-width:900px){
+ .gift{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding:0 0 0 56px;border-radius:36px}
+ .gift-copy{padding:64px 0}
+ .gfan{--pw:clamp(200px,19vw,250px);height:calc(var(--pw)*1.75);margin-top:56px;align-self:end}
+}
+.gift-sec{padding-bottom:clamp(72px,11vw,136px)}
+
+/* Three plans stand three across on a tablet held upright, never two and one. */
+@media(min-width:760px) and (max-width:899px){
+ .plans.plans3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+ .plans3 .plan{padding:22px 16px 18px;border-radius:22px}
+ .plans3 .plan .price{font-size:38px}
+ .plans3 .plan li{font-size:13.5px}
+ .plans3 .plan .btn{padding:0 10px}
+}
+
+/* The chat card on the contact page runs the width of the cards above it, on the site's navy. */
+.chatbox{max-width:none;border-radius:26px;background:radial-gradient(70% 90% at 88% 0%,rgba(124,131,255,.30) 0%,rgba(124,131,255,0) 70%),linear-gradient(165deg,#05041a 0%,#0d0b26 52%,#1a1745 100%)}
+@media(min-width:760px){.chatbox{padding:34px 36px}.chatbox p{max-width:46em}}
+
+/* A page that is one short message (not hiring, all running, not found) stands in the middle of the screen, not at its top. */
+main>section.hero:only-child{display:grid;align-items:center;min-height:min(62vh,600px)}
+
+/* On a phone My Life's showcase is the home tour itself (the owner, 3 Dec
+   2026): the same pinned navy card, bars and Skip, one short stretch of scroll
+   for each of the eight areas, run by the same script. The row of tiles and
+   its own phone are for wider screens only. */
+.life-m{display:none}
+@media(max-width:759px){
+ .life{overflow:visible;padding-bottom:24px;color:inherit;background:none}
+ .life h2.big{color:var(--ink)}
+ .life .eyebrow{color:var(--or-ink)}
+ .life .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ind)}
+ .life .life-tabs,.life .life-stage{display:none}
+ .life-m{display:block}
+}
+.gift .gcap{margin-top:14px;font-size:16px;line-height:1.55;color:rgba(255,255,255,.74);max-width:30em}
+.ar b{white-space:nowrap}
+/* Eight steps, so each is a shorter stretch than the home tour's five and a flick still passes the block. */
+@media(max-width:759px){html.pin .life-m .tour .steps .step{min-height:calc((100svh - 60px) * .45)}}
+/* The gift card pictures are an example account, said under them in small type. */
+.gc-note{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.55)}

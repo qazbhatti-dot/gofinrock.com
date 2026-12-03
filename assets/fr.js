@@ -4,30 +4,68 @@
   var paint = function () { if (window.lucide) window.lucide.createIcons(); };
   paint(); window.addEventListener('load', paint);
 
+  // The menu opens out of its own button: the sheet is told where the burger
+  // is, and grows from there. Escape closes it.
   var b = document.querySelector('.burger'), s = document.querySelector('.sheet');
-  if (b && s) b.addEventListener('click', function () {
-    var o = s.classList.toggle('open'); var h = b.closest('.hdr'); h.classList.toggle('open', o); if (o) s.style.paddingTop = (h.getBoundingClientRect().bottom + 16) + 'px';
-    b.setAttribute('aria-expanded', o);
-    document.body.classList.toggle('lock', o);
-    b.innerHTML = '<i data-lucide="' + (o ? 'x' : 'menu') + '"></i>'; paint();
-  });
+  if (b && s) {
+    var menu = function (o) {
+      var r = b.getBoundingClientRect();
+      s.style.setProperty('--bx', (r.left + r.width / 2) + 'px'); s.style.setProperty('--by', (r.top + r.height / 2) + 'px');
+      // Far enough to reach the corner furthest from the button, and no further, so the circle is seen growing.
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      s.style.setProperty('--br', Math.ceil(Math.sqrt(Math.pow(Math.max(cx, innerWidth - cx), 2) + Math.pow(Math.max(cy, innerHeight - cy), 2)) + 8) + 'px');
+      s.classList.toggle('open', o); b.closest('.hdr').classList.toggle('open', o);
+      b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Menu');
+      document.body.classList.toggle('lock', o);
+      var sc = s.querySelector('.mnu'); if (o && sc) sc.scrollTop = 0;
+    };
+    b.addEventListener('click', function () { menu(!s.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && s.classList.contains('open')) { menu(false); b.focus(); } });
+  }
 
+  // How a section arrives. Every block under a page's hero rises into place
+  // once, as the reader's own scroll brings it in, and a group of cards comes
+  // one after another. A block already on the screen when the page opens is
+  // left alone, one the page opened below (a link to a heading half way down)
+  // is simply there, and somebody who asked for less motion gets the page whole.
+  var calmRv = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calmRv && 'IntersectionObserver' in window) {
+    var below = function (el) { return el.getBoundingClientRect().top > innerHeight * .92; };
+    document.querySelectorAll('main > section:not(.hero) > .wrap:not(.rv)').forEach(function (w) {
+      [].forEach.call(w.children, function (c) {
+        if (c.classList.contains('rv') || c.classList.contains('tour') || c.querySelector('.rv')) return;
+        if (below(c)) c.classList.add('rv');
+      });
+    });
+    // A row of cards arrives card by card, where there is room for them side by side.
+    document.querySelectorAll('.trust.rv,.tri.rv,.nations.rv,.quotes.rv,.swap-g.rv,.faq.rv' + (innerWidth >= 760 ? ',.plans.rv:not(.tabbed)' : '')).forEach(function (g) {
+      var n = g.children.length;
+      if (n < 2 || n > 9 || !below(g)) return;
+      g.classList.remove('rv');
+      [].forEach.call(g.children, function (c) { c.classList.add('rv'); });
+    });
+  }
   var rv = document.querySelectorAll('.rv');
+  if (calmRv) rv.forEach(function (el) { el.classList.add('in'); });
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    rv.forEach(function (el) { io.observe(el); });
-    var steps = document.querySelectorAll('.step'), shots = document.querySelectorAll('.stage img');
-    if (steps.length && shots.length) {
-      var so = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var i = [].indexOf.call(steps, e.target);
-          steps.forEach(function (x, j) { x.classList.toggle('on', j === i); });
-          shots.forEach(function (x, j) { x.classList.toggle('on', j === i); });
-        });
-      }, { rootMargin: '-45% 0px -45% 0px' });
-      steps.forEach(function (el) { so.observe(el); });
-    }
+    var landed = function (el) { if (!el.classList.contains('zz')) { el.classList.remove('rv', 'in', 'now'); el.style.transitionDelay = ''; } };
+    var io = calmRv ? null : new IntersectionObserver(function (es) {
+      var k = 0;
+      es.forEach(function (e) {
+        var el = e.target;
+        if (!e.isIntersecting) {
+          // Already passed: it is there when the reader scrolls back up to it.
+          if (e.boundingClientRect.bottom <= 0) { io.unobserve(el); el.classList.add('now', 'in'); landed(el); }
+          return;
+        }
+        io.unobserve(el);
+        if (k && !el.classList.contains('zz')) el.style.transitionDelay = Math.min(k, 6) * 70 + 'ms';
+        k++;
+        el.classList.add('in');
+        setTimeout(function () { landed(el); }, 1500 + k * 70);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    if (io) rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
 
   // pricing chooser
@@ -1153,4 +1191,173 @@
   if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.setAttribute('controls', ''); }); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.setAttribute('controls', ''); }); } else v.pause(); }); }, { threshold: 0.35 });
   vids.forEach(function (v) { io.observe(v); });
+})();
+
+// The menu marks the page you are on, and counts the days to the next tax
+// return's deadline, 31 January.
+(function () {
+  var here = location.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('.sheet .mnu a').forEach(function (a) {
+    var to = new URL(a.getAttribute('href'), location.href).pathname.replace(/index\.html$/, '');
+    if (to === here) a.setAttribute('aria-current', 'page');
+  });
+  // The countdown is worked out from today's date, and its row stays hidden
+  // unless that worked: no script, no number, no row.
+  var d = document.querySelector('[data-days-to-return]'); if (!d) return;
+  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var due = new Date(now.getFullYear(), 0, 31); if (due < today) due = new Date(now.getFullYear() + 1, 0, 31);
+  var n = Math.round((due - today) / 864e5);
+  if (!(n >= 0 && n <= 366)) return;
+  d.textContent = n === 0 ? 'Today' : n + (n === 1 ? ' day' : ' days');
+  var row = d.closest('.tk'); if (row) row.hidden = false;
+})();
+
+// On a phone the tour is a pinned card that carries the step on show: its
+// number, heading and opening words at the head of the card, over the phone,
+// and a bar for each of the five. A step with a long paragraph gives its first
+// sentences, as many as the card has room for; the whole of it is in the page.
+// The step follows the page's own scroll and never holds it: a bar goes to its
+// step when tapped, and Skip goes to whatever follows the tour.
+// Any block built as a tour (.tour holding .stage and .steps) is run by this
+// one script: the home page's five screens and My Life's eight areas alike.
+[].forEach.call(document.querySelectorAll('.tour'), function (tour) {
+  var stage = tour.querySelector('.stage');
+  var steps = tour.querySelectorAll('.steps .step');
+  if (!stage || !steps.length) return;
+  var phone = matchMedia('(max-width:759px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var pin = document.documentElement.classList.contains('pin');
+  var pinned = function () { return pin && phone.matches; };
+  var shots = stage.querySelectorAll('.screen img');
+  var top = document.createElement('div'); top.className = 'thead';
+  var bars = document.createElement('div'); bars.className = 'bars';
+  var cap = document.createElement('div'); cap.className = 'cap'; cap.setAttribute('aria-hidden', 'true');
+  var go = function (y) { scrollTo({ top: Math.round(y), behavior: calm.matches ? 'auto' : 'smooth' }); };
+  var start = function () { return tour.getBoundingClientRect().top + scrollY - 60; };
+  steps.forEach(function (s, j) {
+    var b = document.createElement('button'), n = s.querySelector('.n');
+    var h = s.querySelector('h3');
+    b.type = 'button'; b.setAttribute('aria-label', (n ? n.textContent : 'Step ' + (j + 1)) + (h ? ', ' + h.textContent : ''));
+    b.addEventListener('click', function () { go(start() + j * steps[0].offsetHeight); });
+    bars.appendChild(b);
+  });
+  var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'tskip'; skip.textContent = 'Skip';
+  skip.setAttribute('aria-label', 'Skip the tour');
+  skip.addEventListener('click', function () {
+    var sec = tour.closest('section'), next = sec && sec.nextElementSibling;
+    go(next ? next.getBoundingClientRect().top + scrollY - 60 : start() + tour.offsetHeight);
+  });
+  top.appendChild(bars); top.appendChild(skip);
+  stage.insertBefore(cap, stage.firstChild); stage.insertBefore(top, cap);
+  // The card now holds buttons, so it is the picture inside it that is kept from a screen reader, not the card.
+  var syncAria = function () {
+    var ph = stage.querySelector('.phone');
+    if (pinned()) { stage.removeAttribute('aria-hidden'); if (ph) ph.setAttribute('aria-hidden', 'true'); }
+    else { stage.setAttribute('aria-hidden', 'true'); if (ph) ph.removeAttribute('aria-hidden'); }
+  };
+  function lead(p) {
+    // Sentences, cut after their full stop where a capital letter follows.
+    var raw = p.innerHTML.split(/([.!?])\s+(?=[A-Z])/), parts = [], out = '', len = 0, t = document.createElement('i');
+    for (var r = 0; r < raw.length; r += 2) parts.push(raw[r] + (raw[r + 1] || ''));
+    for (var k = 0; k < parts.length; k++) {
+      t.innerHTML = parts[k]; var l = t.textContent.length;
+      if (k && len + l > 170) break;
+      out += (k ? ' ' : '') + parts[k]; len += l + 1;
+    }
+    return out;
+  }
+  function fill(i) {
+    var s = steps[i], n = s.querySelector('.n'), h = s.querySelector('h3'), p = s.querySelector('h3 + p');
+    cap.innerHTML = (n ? '<p class="n">' + n.innerHTML + '</p>' : '') + (h ? '<h3>' + h.innerHTML + '</h3>' : '') + (p ? '<p>' + lead(p) + '</p>' : '');
+  }
+  var shown = 0, t1; fill(0);
+  function show(i) {
+    if (i === shown) return;
+    cap.style.setProperty('--d', i > shown ? 1 : -1);
+    shown = i;
+    steps.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+    shots.forEach(function (x, j) { x.classList.toggle('on', j === i); x.classList.toggle('up', j < i); });
+    cap.classList.remove('pre'); cap.classList.add('out');
+    clearTimeout(t1);
+    t1 = setTimeout(function () {
+      fill(shown); cap.classList.remove('out'); cap.classList.add('pre');
+      void cap.offsetWidth; cap.classList.remove('pre');
+    }, 180);
+  }
+  // The bars follow the scroll: the ones passed are full, the next fills as
+  // the scroll walks toward it, and the step changes when it is half way.
+  var tick = 0;
+  function follow() {
+    tick = 0;
+    if (!pinned()) return;
+    var h = steps[0].offsetHeight; if (!h) return;
+    var p = (60 - tour.getBoundingClientRect().top) / h;
+    [].forEach.call(bars.children, function (b, j) { b.style.setProperty('--f', Math.max(0, Math.min(1, p - j + 1)).toFixed(3)); });
+    show(Math.max(0, Math.min(steps.length - 1, Math.round(p))));
+  }
+  addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(follow); }, { passive: true });
+  addEventListener('resize', function () { syncAria(); follow(); });
+  syncAria(); follow();
+  // Beside the words on a wider screen, the phone shows the step that is passing the middle of the screen.
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting || pinned()) return;
+        var i = [].indexOf.call(steps, e.target);
+        steps.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+        shots.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (el) { so.observe(el); });
+  }
+});
+
+// My Life's Plus switch on the pricing page: the card shows Free or Plus.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.plus-sw');
+  if (!b) return;
+  var on = b.getAttribute('aria-checked') !== 'true';
+  b.setAttribute('aria-checked', on);
+  var card = b.closest('.plan');
+  if (card) card.setAttribute('data-plus', on ? '1' : '0');
+});
+
+// Your whole life, in one app (My Life). A tile picks the area and the phone's
+// screen moves up to it. While the section is on the screen it walks through
+// the areas by itself; the first tap, key or hover on a tile ends that for good.
+// A tile brought into view is moved inside its own row, never by scrolling the page.
+(function () {
+  var sec = document.querySelector('.life'); if (!sec) return;
+  var tabs = [].slice.call(sec.querySelectorAll('.lt')), imgs = sec.querySelectorAll('.life-stage img');
+  var row = sec.querySelector('.life-tabs'), cap = null, stage = sec.querySelector('.life-stage');
+  if (!tabs.length || tabs.length !== imgs.length) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, timer = 0, auto = !calm;
+  function show(i) {
+    cur = i;
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    imgs.forEach(function (im, j) { im.classList.toggle('on', j === i); im.classList.toggle('up', j < i); });
+    var sm = tabs[i].querySelector('small'); if (cap && sm) cap.textContent = sm.textContent;
+    if (stage) stage.setAttribute('aria-labelledby', tabs[i].id);
+    if (row.scrollWidth > row.clientWidth + 4) row.scrollTo({ left: tabs[i].offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+  }
+  function stop() { auto = false; clearInterval(timer); sec.classList.remove('auto'); }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { stop(); show(i); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); stop();
+      var n = (cur + d + tabs.length) % tabs.length; show(n); tabs[n].focus({ preventScroll: true });
+    });
+  });
+  // The pictures are fetched as the section nears, so the first change has its screen ready.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { imgs.forEach(function (im) { im.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(sec);
+    new IntersectionObserver(function (es) {
+      clearInterval(timer); sec.classList.remove('auto');
+      if (!auto || !es[0].isIntersecting || !row.offsetParent) return;
+      sec.classList.add('auto');
+      timer = setInterval(function () { show((cur + 1) % tabs.length); }, 3600);
+    }, { threshold: .35 }).observe(sec);
+  }
 })();
