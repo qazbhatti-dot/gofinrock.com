@@ -165,11 +165,11 @@
     stepsM.forEach(function (el) { mo.observe(el); });
   }
   var mc = document.querySelector('.mcta'), hero = document.querySelector('.hero');
-  // One Start free on the screen at a time: while a page's own orange button is in view, the sticky bar slides away
+  // One Start free on the screen at a time: while a page's own orange button is in view (a plan card's lit button is one), the sticky bar slides away
   // and the header's steps aside; they come back when it has gone. The closing band also clears the chat's pill, which
   // would otherwise stand on its phone.
   if ('IntersectionObserver' in window) {
-    var ctas = [].filter.call(document.querySelectorAll('main .btn-or'), function (x) { return !x.closest('.mcta'); }), seen = [];
+    var ctas = [].filter.call(document.querySelectorAll('main .btn-or, main .plan.hot .btn'), function (x) { return !x.closest('.mcta'); }), seen = [];
     var co2 = new IntersectionObserver(function (es) {
       es.forEach(function (e) { var k = seen.indexOf(e.target); if (e.isIntersecting && k < 0) seen.push(e.target); if (!e.isIntersecting && k >= 0) seen.splice(k, 1); });
       document.documentElement.classList.toggle('cta-on', seen.length > 0);
