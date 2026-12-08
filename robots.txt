@@ -1,5 +1,12 @@
 User-agent: *
 Allow: /
+
+# Cloudflare's managed list, served above this file, disallows Google-Extended.
+# Google merges groups for the same crawler and follows the least restrictive
+# rule, so this lets Gemini read the site while the other AI blocks stay.
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://gofinrock.com/sitemap.xml
 
 # LLM discoverability
