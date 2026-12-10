@@ -1473,6 +1473,7 @@ function frHop(ph, i) {
     [].forEach.call(xd.querySelectorAll('[data-xstep]'), function (b) { var k = b.getAttribute('data-xstep').split(':'); b.disabled = +k[1] < 0 ? st[k[0]] <= 0 : st[k[0]] >= 50; });
     [].forEach.call(xd.querySelectorAll('[data-payrun]'), function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-payrun') === '1') === st.payrun); });
     var X = window.frExtras || {};
+    $('wyp-payrun').hidden = $('wyp-pay-h').hidden = !st.pay;
     $('wyp-pay-h').textContent = st.payrun ? fmt(X.payroll_person || 0) + ' per person a month. Our accountant sends every pay run to HMRC on time.' : 'Free in the app. You send each pay run to HMRC yourself.';
     var r = work(); if (!r || (r.total === null && !r.empty)) return;
     var xs = $('wyp-x-sum'); xs.hidden = !r.extra; xs.textContent = r.extra ? r.added + ' added · ' + fmt(r.extra) : '';

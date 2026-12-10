@@ -25,10 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fr.css?v=20261210b">
+<link rel="stylesheet" href="assets/fr.css?v=20261210c">
 <script src="assets/icons.js?v=20261210a" defer></script>
 <script src="assets/plans.js?v=20261210a" defer></script>
-<script src="assets/fr.js?v=20261210b" defer></script>
+<script src="assets/fr.js?v=20261210c" defer></script>
 <script src="assets/fr-analytics.js?v=20261029g"></script>
 </head>
 <body>
@@ -106,7 +106,7 @@
         <div class="wyp-q" data-for="trade" hidden>
           <p class="wyp-l" id="wyp-l-trade">Self-employed and rental income together, before expenses</p>
           <div class="wyp-seg" role="group" aria-labelledby="wyp-l-trade"><button type="button" data-over="0" aria-pressed="true">Under £50,000</button><button type="button" data-over="1" aria-pressed="false">Over £50,000</button></div>
-          <p class="wyp-h">Over is inside MTD. <a href="mtd-check/">Not sure? Check in 2 minutes</a></p>
+          <p class="wyp-h">Over £50,000 means quarterly updates to HMRC (Making Tax Digital). <a href="mtd-check/">Not sure? Check in 2 minutes</a></p>
         </div>
         <button class="acc-sw wyp-acc" type="button" role="switch" aria-checked="true" hidden><span>Our accountant checks and files<small>+<span data-accountant-adds="sole_trader">£10</span> a month for each. Starts when you subscribe.</small></span><i class="acc-sw-k" aria-hidden="true"></i></button>
         <details class="wyp-x" id="wyp-x" hidden>
@@ -117,7 +117,7 @@
           </div>
           <div class="wyp-xr" data-x="payroll">
             <div class="wyp-xt"><div class="wyp-n"><p class="wyp-l" id="wyp-l-pay">Payroll: people you pay</p><div class="wyp-step" role="group" aria-labelledby="wyp-l-pay"><button type="button" data-xstep="pay:-1" aria-label="One person fewer"><i data-lucide="minus"></i></button><output id="wyp-pay" aria-live="polite">0</output><button type="button" data-xstep="pay:1" aria-label="One more person"><i data-lucide="plus"></i></button></div></div><button type="button" class="wyp-i" aria-expanded="false" aria-controls="wyp-i-pay" aria-label="About payroll">i</button></div>
-            <div class="wyp-seg" role="group" aria-label="Who runs payroll"><button type="button" data-payrun="0" aria-pressed="true">You run it</button><button type="button" data-payrun="1" aria-pressed="false">Our accountant runs it</button></div>
+            <div class="wyp-seg" id="wyp-payrun" role="group" aria-label="Who runs payroll"><button type="button" data-payrun="0" aria-pressed="true">You run it</button><button type="button" data-payrun="1" aria-pressed="false">Our accountant runs it</button></div>
             <p class="wyp-h" id="wyp-pay-h">Free in the app. You send each pay run to HMRC yourself.</p>
             <p class="wyp-xp" id="wyp-i-pay" hidden>Pay, tax and payslips are worked out in the app at no extra cost; you send each pay run to HMRC yourself. For <span data-extra="payroll_person">£5</span> per person a month, no minimum, our accountant sends every pay run on time and handles starters, leavers, pension enrolment and HMRC’s letters.</p>
           </div>

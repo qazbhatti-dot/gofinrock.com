@@ -3102,3 +3102,20 @@ html.cta-on .mcta,html.cta-on .mcta.show{transform:translateY(110%)!important}
 .wyp-i:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .wyp-xp{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(30,27,75,.06);font-size:13.5px;line-height:1.5;color:var(--ink2)}
 @media(max-width:759px){html.wyp-in .mcta{padding-right:20px!important}}
+/* The choice made reads as boldly as the tile picked: a chosen segment is the tile's navy, on a light track rather than a grey slab. */
+.wyp-seg{background:#fff;border:1.5px solid var(--line);padding:3px}
+.wyp-seg button{color:var(--ink2)}
+.wyp-seg button[aria-pressed="true"]{background:var(--ind);color:#fff;box-shadow:0 8px 16px -10px rgba(30,27,75,.7)}
+@media(hover:hover){.wyp-seg button:not([aria-pressed="true"]):hover{background:rgba(30,27,75,.06)}}
+.wyp-q>.wyp-l,.wyp-xr .wyp-l{font-size:15px;color:var(--ink)}
+.wyp-t{transition-duration:.12s}
+/* On a phone a counted extra's words take the row and its counter sits under them, so the label is never squeezed into four short lines. */
+@media(max-width:599px){
+ .wyp-xr .wyp-n{flex-wrap:wrap;row-gap:6px}
+ .wyp-xr .wyp-n>.wyp-l{flex:1 1 100%}
+ .wyp-xr .wyp-n>.wyp-step{margin-left:auto}
+ .wyp-xr .wyp-xt{align-items:flex-start}
+ .wyp-xr .wyp-i{margin-top:0}
+}
+/* On a wide screen the total stays beside you while the extras are opened below the fold. */
+@media(min-width:900px){.wyp{align-items:start}.wyp-out{position:sticky;top:96px;align-self:start}}
