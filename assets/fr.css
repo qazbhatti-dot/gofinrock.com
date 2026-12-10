@@ -3134,3 +3134,21 @@ html.cta-on .mcta,html.cta-on .mcta.show{transform:translateY(110%)!important}
  .wyp-seg>button[aria-pressed="true"]{background:transparent;box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){.wyp-total.bump,.wyp-rows li.nw{animation:none}.wyp-seg::before{transition:none}}
+/* Cards first, then the builder: the cards give each plan's price at once, as visitors expect, and one line under them
+   leads to the builder for what the cards cannot add up, extras and a company beside a trade. */
+#cards+.note{margin-top:18px}
+.wyp-lead{display:flex;align-items:center;gap:14px;max-width:720px;margin:26px auto 0;padding:14px 18px;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .2s,box-shadow .2s,transform .15s}
+.wyp-lead>span:nth-child(2){flex:1;min-width:0}
+.wyp-lead b{display:block;font:700 15.5px/1.3 var(--disp);letter-spacing:-.01em;color:var(--ink)}
+.wyp-lead small{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.wyp-lead-i{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:var(--ind);color:#fff}
+.wyp-lead-i [data-lucide]{width:22px;height:22px}
+.wyp-lead-a{flex:0 0 auto;width:20px;height:20px;color:var(--ind)}
+.wyp-lead:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(hover:hover){.wyp-lead:hover{border-color:rgba(30,27,75,.35);box-shadow:0 14px 26px -18px rgba(30,27,75,.5);transform:translateY(-1px)}}
+.wyp-lead:active{transform:scale(.99)}
+#builder{margin-top:clamp(48px,7vw,88px)}
+/* The highlighted card has the same light in it as the total card below. */
+.plan.hot{background:radial-gradient(120% 60% at 105% -5%,rgba(124,131,255,.42),transparent 58%),radial-gradient(90% 50% at -10% 108%,rgba(244,162,59,.18),transparent 60%),#1e1b4b}
+.wyp-rows:empty{display:none}
+.wyp-out[data-empty="1"] .wyp-go{margin-top:20px}

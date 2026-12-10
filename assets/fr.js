@@ -1363,6 +1363,16 @@ function frHop(ph, i) {
   }
 });
 
+// My Life's Plus switch on its plan card: the card shows Free or Plus.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.plus-sw');
+  if (!b) return;
+  var on = b.getAttribute('aria-checked') !== 'true';
+  b.setAttribute('aria-checked', on);
+  var card = b.closest('.plan');
+  if (card) card.setAttribute('data-plus', on ? '1' : '0');
+});
+
 // What you'd pay: somebody picks what they have and reads one total a month. No price is written here. Each figure is
 // read from the builder's own data-plan-price elements (#wyp-prices), which hold the fallback and are given the live
 // list's prices by plans.js with every other price on the page, so the total is always the sum of what the page shows. A company beside a trade is the live list's
@@ -1405,9 +1415,10 @@ function frHop(ph, i) {
   function sync() { st.life = st.kind === 'life'; st.ltd = st.kind === 'ltd'; st.trade = st.kind === 'trade' || (st.ltd && st.also); }
   function work() {
     if (!st.kind) {
-      // Nothing tapped yet: no total and no guess, only where each kind starts.
+      // Nothing tapped yet: no total and no guess. The cards above say where each kind starts; the prices are still
+      // read, so a page that cannot read them shows nothing rather than an empty card.
       var a = P('individual'), b = P('sole_trader'), c = P('company_own'); if (a === null || b === null || c === null) return null;
-      return { empty: true, total: null, rows: [['My Life', 'Free · Plus ' + fmt(a)], ['A trade or lets', 'from ' + fmt(b)], ['A limited company', 'from ' + fmt(c)]], inc: [], plan: '', acc: null };
+      return { empty: true, total: null, rows: [], inc: [], plan: '', acc: null };
     }
     var acc = !root.classList.contains('acc-off'), trade = st.over ? 'self_employed' : 'sole_trader', tname = 'Sole trader & Landlord' + (st.over ? ' · MTD' : '');
     var rows = [], total, plan = '', own, ours, co = P('company_own'), coA = P('company_ours'), n = st.n;
@@ -1498,7 +1509,7 @@ function frHop(ph, i) {
     var tr = trial();
     go.textContent = r.empty ? 'Start free' : st.life ? (st.plus ? 'Start with Plus' : 'Start free') : (tr ? 'Try ' + tr + ' free' : 'Start free');
     go.href = go.href.split('?')[0] + (r.plan ? '?plan=' + r.plan + (r.acc === null ? '' : '&accountant=' + (r.acc ? 1 : 0)) : '');
-    fine.textContent = r.empty ? 'My Life is free for good. No card.' : st.life ? (st.plus ? 'Includes VAT. Cancel any time.' : 'Free for good. No card.') : 'Includes VAT. No card to start' + (r.acc ? '; our accountant starts when you subscribe.' : '.');
+    fine.textContent = r.empty ? 'Then add VAT, payroll or CIS, and the total adds up as you go.' : st.life ? (st.plus ? 'Includes VAT. Cancel any time.' : 'Free for good. No card.') : 'Includes VAT. No card to start' + (r.acc ? '; our accountant starts when you subscribe.' : '.');
     mix.hidden = !(st.ltd && st.trade);
     bar();
   }
