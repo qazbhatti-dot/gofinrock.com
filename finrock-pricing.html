@@ -25,10 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fr.css?v=20261210a">
+<link rel="stylesheet" href="assets/fr.css?v=20261210b">
 <script src="assets/icons.js?v=20261210a" defer></script>
 <script src="assets/plans.js?v=20261210a" defer></script>
-<script src="assets/fr.js?v=20261210a" defer></script>
+<script src="assets/fr.js?v=20261210b" defer></script>
 <script src="assets/fr-analytics.js?v=20261029g"></script>
 </head>
 <body>
@@ -85,71 +85,63 @@
     <div class="wyp" id="builder" aria-labelledby="wyp-h">
       <div class="wyp-pick">
         <h2 id="wyp-h">What you’d pay</h2>
-        <p class="wyp-sub">Tap what you have. A company with your own trade or lets is <span data-plan-discount="company_own+sole_trader">£9.99</span> a month off.</p>
-        <div class="wyp-tiles" role="group" aria-label="What you have">
-          <button type="button" class="wyp-t" data-w="life" aria-pressed="false"><i data-lucide="wallet"></i><b><span class="wl">Just my own money</span><span class="ws">My money</span></b><span class="wyp-p"><span><strong>Free</strong></span><small>Plus <span data-plan-price="individual">£4.99</span></small></span></button>
-          <button type="button" class="wyp-t" data-w="trade" aria-pressed="true"><i data-lucide="hammer"></i><b><span class="wl">A trade or lets</span><span class="ws">Trade or lets</span></b><span class="wyp-p"><span><small>from</small> <strong data-plan-price="sole_trader">£14.99</strong></span><small>a month</small></span></button>
-          <button type="button" class="wyp-t" data-w="ltd" aria-pressed="false"><i data-lucide="building-2"></i><b><span class="wl">A limited company</span><span class="ws">Company</span></b><span class="wyp-p"><span><small>from</small> <strong data-plan-price="company_own">£39.99</strong></span><small>a month<span class="wl"> per company</span></small></span></button>
+        <p class="wyp-sub">Tap what you have and see one total a month.</p>
+        <div class="wyp-tiles" role="radiogroup" aria-label="What you have">
+          <button type="button" class="wyp-t" role="radio" data-w="life" aria-checked="false"><i data-lucide="wallet"></i><b><span class="wl">Just my own money</span><span class="ws">My money</span></b><span class="wyp-p"><span><strong>Free</strong></span><small>Plus <span data-plan-price="individual">£4.99</span></small></span></button>
+          <button type="button" class="wyp-t" role="radio" data-w="trade" aria-checked="false"><i data-lucide="hammer"></i><b><span class="wl">A trade or lets</span><span class="ws">Trade or lets</span></b><span class="wyp-p"><span><small>from</small> <strong data-plan-price="sole_trader">£14.99</strong></span><small>a month</small></span></button>
+          <button type="button" class="wyp-t" role="radio" data-w="ltd" aria-checked="false"><i data-lucide="building-2"></i><b><span class="wl">A limited company</span><span class="ws">Company</span></b><span class="wyp-p"><span><small>from</small> <strong data-plan-price="company_own">£39.99</strong></span><small>a month<span class="wl"> per company</span></small></span></button>
         </div>
         <div class="wyp-q" data-for="life" hidden>
           <p class="wyp-l" id="wyp-l-life">My Life, for salary, pension and savings</p>
           <div class="wyp-seg" role="group" aria-labelledby="wyp-l-life"><button type="button" data-plus="0" aria-pressed="true">Free</button><button type="button" data-plus="1" aria-pressed="false">Plus <span data-plan-price="individual">£4.99</span></button></div>
           <p class="wyp-h">Free for good, no card. Plus is included with every other plan.</p>
         </div>
-        <div class="wyp-q" data-for="trade">
-          <p class="wyp-l" id="wyp-l-trade">Self-employed and rental income together, before expenses</p>
-          <div class="wyp-seg" role="group" aria-labelledby="wyp-l-trade"><button type="button" data-over="0" aria-pressed="true">Under £50,000</button><button type="button" data-over="1" aria-pressed="false">Over £50,000</button></div>
-          <p class="wyp-h">Over is inside MTD. <a href="mtd-check/">Not sure? Check in 2 minutes</a></p>
-        </div>
         <div class="wyp-q wyp-n" data-for="ltd" hidden>
           <p class="wyp-l" id="wyp-l-ltd">How many companies?<small>Each company is its own set of books</small></p>
           <div class="wyp-step" role="group" aria-labelledby="wyp-l-ltd"><button type="button" data-step="-1" aria-label="One company fewer"><i data-lucide="minus"></i></button><output id="wyp-n" aria-live="polite">1</output><button type="button" data-step="1" aria-label="One more company"><i data-lucide="plus"></i></button></div>
         </div>
-        <button class="acc-sw wyp-acc" type="button" role="switch" aria-checked="true"><span>Our accountant checks and files<small>+<span data-accountant-adds="sole_trader">£10</span> a month for each. Starts when you subscribe.</small></span><i class="acc-sw-k" aria-hidden="true"></i></button>
-        <details class="wyp-x" id="wyp-x">
-          <summary><span>Add extras<small>VAT, payroll and CIS, if you need them</small></span><b id="wyp-x-sum" hidden></b><i data-lucide="chevron-down"></i></summary>
+        <div class="wyp-q" data-for="ltd" hidden>
+          <button class="acc-sw wyp-xs" id="wyp-also" type="button" role="switch" aria-checked="false"><span>I also have my own trade or lets<small><span data-plan-discount="company_own+sole_trader">£9.99</span> a month off together</small></span><i class="acc-sw-k" aria-hidden="true"></i></button>
+        </div>
+        <div class="wyp-q" data-for="trade" hidden>
+          <p class="wyp-l" id="wyp-l-trade">Self-employed and rental income together, before expenses</p>
+          <div class="wyp-seg" role="group" aria-labelledby="wyp-l-trade"><button type="button" data-over="0" aria-pressed="true">Under £50,000</button><button type="button" data-over="1" aria-pressed="false">Over £50,000</button></div>
+          <p class="wyp-h">Over is inside MTD. <a href="mtd-check/">Not sure? Check in 2 minutes</a></p>
+        </div>
+        <button class="acc-sw wyp-acc" type="button" role="switch" aria-checked="true" hidden><span>Our accountant checks and files<small>+<span data-accountant-adds="sole_trader">£10</span> a month for each. Starts when you subscribe.</small></span><i class="acc-sw-k" aria-hidden="true"></i></button>
+        <details class="wyp-x" id="wyp-x" hidden>
+          <summary><span>Extras, only if you need them</span><b id="wyp-x-sum" hidden></b><i data-lucide="chevron-down"></i></summary>
           <div class="wyp-xr" data-x="vat">
-            <button class="acc-sw wyp-xs" id="wyp-vat" type="button" role="switch" aria-checked="false"><span>VAT returns filed by our accountant<small>+<span data-extra="vat">£10</span> a month. Worked out in the app free; this is our accountant filing it.</small></span><i class="acc-sw-k" aria-hidden="true"></i></button>
+            <div class="wyp-xt"><button class="acc-sw wyp-xs" id="wyp-vat" type="button" role="switch" aria-checked="false"><span>VAT returns filed by our accountant<small>+<span data-extra="vat">£10</span> a month</small></span><i class="acc-sw-k" aria-hidden="true"></i></button><button type="button" class="wyp-i" aria-expanded="false" aria-controls="wyp-i-vat" aria-label="About VAT returns filed by our accountant">i</button></div>
+            <p class="wyp-xp" id="wyp-i-vat" hidden>Worked out in the app at no extra cost. For +<span data-extra="vat">£10</span> a month while you’re VAT registered, our accountant checks each return, files it with HMRC and answers HMRC if they ask.</p>
           </div>
           <div class="wyp-xr" data-x="payroll">
-            <div class="wyp-n"><p class="wyp-l" id="wyp-l-pay">People you pay</p><div class="wyp-step" role="group" aria-labelledby="wyp-l-pay"><button type="button" data-xstep="pay:-1" aria-label="One person fewer"><i data-lucide="minus"></i></button><output id="wyp-pay" aria-live="polite">0</output><button type="button" data-xstep="pay:1" aria-label="One more person"><i data-lucide="plus"></i></button></div></div>
+            <div class="wyp-xt"><div class="wyp-n"><p class="wyp-l" id="wyp-l-pay">Payroll: people you pay</p><div class="wyp-step" role="group" aria-labelledby="wyp-l-pay"><button type="button" data-xstep="pay:-1" aria-label="One person fewer"><i data-lucide="minus"></i></button><output id="wyp-pay" aria-live="polite">0</output><button type="button" data-xstep="pay:1" aria-label="One more person"><i data-lucide="plus"></i></button></div></div><button type="button" class="wyp-i" aria-expanded="false" aria-controls="wyp-i-pay" aria-label="About payroll">i</button></div>
             <div class="wyp-seg" role="group" aria-label="Who runs payroll"><button type="button" data-payrun="0" aria-pressed="true">You run it</button><button type="button" data-payrun="1" aria-pressed="false">Our accountant runs it</button></div>
             <p class="wyp-h" id="wyp-pay-h">Free in the app. You send each pay run to HMRC yourself.</p>
+            <p class="wyp-xp" id="wyp-i-pay" hidden>Pay, tax and payslips are worked out in the app at no extra cost; you send each pay run to HMRC yourself. For <span data-extra="payroll_person">£5</span> per person a month, no minimum, our accountant sends every pay run on time and handles starters, leavers, pension enrolment and HMRC’s letters.</p>
           </div>
           <div class="wyp-xr" data-x="cis">
-            <div class="wyp-n"><p class="wyp-l" id="wyp-l-cis">Subcontractors you pay (CIS)<small>+<span data-extra="cis">£15</span> a month for up to <span data-extra-n="cis_included">5</span>, then <span data-extra="cis_each">£3</span> each, filed by our accountant</small></p><div class="wyp-step" role="group" aria-labelledby="wyp-l-cis"><button type="button" data-xstep="cis:-1" aria-label="One subcontractor fewer"><i data-lucide="minus"></i></button><output id="wyp-cis" aria-live="polite">0</output><button type="button" data-xstep="cis:1" aria-label="One more subcontractor"><i data-lucide="plus"></i></button></div></div>
+            <div class="wyp-xt"><div class="wyp-n"><p class="wyp-l" id="wyp-l-cis">CIS: subcontractors you pay<small>+<span data-extra="cis">£15</span> a month for up to <span data-extra-n="cis_included">5</span>, then <span data-extra="cis_each">£3</span> each</small></p><div class="wyp-step" role="group" aria-labelledby="wyp-l-cis"><button type="button" data-xstep="cis:-1" aria-label="One subcontractor fewer"><i data-lucide="minus"></i></button><output id="wyp-cis" aria-live="polite">0</output><button type="button" data-xstep="cis:1" aria-label="One more subcontractor"><i data-lucide="plus"></i></button></div></div><button type="button" class="wyp-i" aria-expanded="false" aria-controls="wyp-i-cis" aria-label="About CIS for subcontractors you pay">i</button></div>
+            <p class="wyp-xp" id="wyp-i-cis" hidden>Deductions are worked out in the app at no extra cost; you send the monthly return yourself. For +<span data-extra="cis">£15</span> a month for up to <span data-extra-n="cis_included">5</span> subcontractors, then <span data-extra="cis_each">£3</span> each, our accountant checks them with HMRC and sends the return every month. CIS taken off your own pay is always included.</p>
           </div>
         </details>
       </div>
-      <div class="wyp-out">
-        <p class="wyp-k">Your total</p>
-        <p class="wyp-total" aria-hidden="true"><span id="wyp-total">£24.99</span><small id="wyp-per">/mo</small></p>
-        <p class="wyp-sr" id="wyp-say" role="status">£24.99 a month</p>
+      <div class="wyp-out" data-empty="1">
+        <p class="wyp-k">Start here</p>
+        <p class="wyp-total" aria-hidden="true"><span id="wyp-total">Tap what you have</span><small id="wyp-per" hidden>/mo</small></p>
+        <p class="wyp-sr" id="wyp-say" role="status">Tap what you have</p>
         <ul class="wyp-rows" id="wyp-rows">
-          <li><span>Sole trader &amp; Landlord</span><b>£14.99</b></li>
-          <li><span>Our accountant checks and files</span><b>+£10</b></li>
-          <li><span>My Life Plus</span><b class="inc">Included</b></li>
+          <li><span>My Life</span><b>Free · Plus <span data-plan-price="individual">£4.99</span></b></li>
+          <li><span>A trade or lets</span><b>from <span data-plan-price="sole_trader">£14.99</span></b></li>
+          <li><span>A limited company</span><b>from <span data-plan-price="company_own">£39.99</span></b></li>
         </ul>
-        <ul class="wyp-inc" id="wyp-inc">
-          <li>Checked and filed by a qualified accountant where the rules allow</li>
-          <li>Self Assessment prepared, property pages included</li>
-          <li>Every trade and every property, one plan</li>
-          <li>Invoices, mileage, receipts</li>
-        </ul>
-        <a class="btn btn-or wyp-go" id="wyp-go" href="https://app.gofinrock.com/register?plan=sole_trader&amp;accountant=1">Try 30 days free</a>
-        <p class="wyp-fine" id="wyp-fine">Includes VAT. No card to start.</p>
+        <ul class="wyp-inc" id="wyp-inc"></ul>
+        <a class="btn btn-or wyp-go" id="wyp-go" href="https://app.gofinrock.com/register">Start free</a>
+        <p class="wyp-fine" id="wyp-fine">My Life is free for good. No card.</p>
         <a class="wyp-mix" id="wyp-mix" href="#faq-both" hidden>Our accountant on only one of them? See each price</a>
       </div>
       <p id="wyp-prices" hidden><span data-plan-trial="sole_trader">30 days</span><span data-plan-price="individual">£4.99</span><span data-plan-price="sole_trader">£14.99</span><span data-plan-price="sole_trader_filed">£24.99</span><span data-plan-price="self_employed">£24.99</span><span data-plan-price="self_employed_filed">£34.99</span><span data-plan-price="company_own">£39.99</span><span data-plan-price="company_ours">£49.99</span><span data-plan-price="company_own_and_sole_trader">£44.99</span><span data-plan-price="company_own_and_self_employed">£54.99</span><span data-plan-price="company_ours_and_sole_trader_filed">£64.99</span><span data-plan-price="company_ours_and_self_employed_filed">£74.99</span></p>
-    </div>
-    <div class="extras" aria-label="Extras for business plans">
-      <h3>Extras for business plans, only if you need them</h3>
-      <div class="ex-grid">
-        <details class="ex"><summary><i data-lucide="receipt"></i><b>VAT returns</b><span class="exp"><span class="ex-free">Free in the app</span><button type="button" class="ex-acc" data-wyp-x="vat" aria-label="Add VAT returns filed by our accountant to your total">+<span data-extra="vat">£10</span>/mo with our accountant</button></span><i data-lucide="chevron-down" class="ex-chev"></i></summary><p>Worked out in the app at no extra cost. For <b>+<span data-extra="vat">£10</span></b> a month while you’re VAT registered, our accountant checks each return, files it with HMRC and answers HMRC if they ask.</p></details>
-        <details class="ex"><summary><i data-lucide="users"></i><b>Payroll</b><span class="exp"><span class="ex-free">Free in the app</span><button type="button" class="ex-acc" data-wyp-x="payroll" aria-label="Add payroll run by our accountant to your total"><span data-extra="payroll_person">£5</span> per person/mo with our accountant</button></span><i data-lucide="chevron-down" class="ex-chev"></i></summary><p>Pay, tax and payslips worked out in the app at no extra cost; you send each pay run to HMRC yourself. For <b><span data-extra="payroll_person">£5</span></b> per person a month, no minimum, our accountant sends every pay run on time and handles starters, leavers, pension enrolment and HMRC’s letters.</p></details>
-        <details class="ex"><summary><i data-lucide="hammer"></i><b>CIS for subcontractors you pay</b><span class="exp"><span class="ex-free">Free in the app</span><button type="button" class="ex-acc" data-wyp-x="cis" aria-label="Add CIS filed by our accountant to your total">+<span data-extra="cis">£15</span>/mo up to <span data-extra-n="cis_included">5</span>, then <span data-extra="cis_each">£3</span> each</button></span><i data-lucide="chevron-down" class="ex-chev"></i></summary><p>Deductions worked out in the app at no extra cost; you send the monthly return yourself. For <b>+<span data-extra="cis">£15</span></b> a month for up to <span data-extra-n="cis_included">5</span> subcontractors, then <b><span data-extra="cis_each">£3</span></b> each, our accountant checks them with HMRC and sends the return every month.</p></details>
-      </div>
-      <p class="ex-note">CIS taken off your own pay is always included.</p>
     </div>
     <details class="cmpd">
       <summary>Compare everything <i data-lucide="chevron-down"></i></summary>
@@ -172,10 +164,11 @@
           <tr><td>MTD quarterly updates prepared</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td></tr>
           <tr><td>VAT return prepared</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
           <tr><td>Accounts, CT600, Companies House</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
-          <tr><td>Payroll, dividends, director’s loan</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Payroll prepared for people you pay</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Dividends, director’s loan</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
           <tr><td>Our qualified accountant checks &amp; files where the rules allow</td><td class="n">—</td><td class="n">—</td><td><span class="p-on">Included</span><span class="p-off">+<span data-accountant-adds="sole_trader">£10</span>/mo</span></td><td><span class="p-on">Included</span><span class="p-off">+<span data-accountant-adds="self_employed">£10</span>/mo</span></td><td><span class="p-on">Included</span><span class="p-off">+<span data-accountant-adds="company_own">£10</span>/mo</span></td></tr>
           <tr><td>VAT returns checked and filed by our accountant</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td>+<span data-extra="vat">£10</span>/mo</td><td>+<span data-extra="vat">£10</span>/mo</td></tr>
-          <tr><td>Payroll run and filed by our accountant</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td><span data-extra="payroll_person">£5</span> per person/mo</td></tr>
+          <tr><td>Payroll run and filed by our accountant</td><td class="n">—</td><td class="n">—</td><td><span data-extra="payroll_person">£5</span> per person/mo</td><td><span data-extra="payroll_person">£5</span> per person/mo</td><td><span data-extra="payroll_person">£5</span> per person/mo</td></tr>
           <tr><td>CIS for subcontractors you pay, filed by our accountant</td><td class="n">—</td><td class="n">—</td><td>+<span data-extra="cis">£15</span>/mo</td><td>+<span data-extra="cis">£15</span>/mo</td><td>+<span data-extra="cis">£15</span>/mo</td></tr>
         </tbody>
       </table>
@@ -187,7 +180,7 @@
   <div class="wrap">
     <div class="center rv"><h2 class="big">Pricing questions</h2></div>
     <div class="faq">
-      <details><summary>What does our accountant do, and does Finrock file to HMRC?</summary><p>A qualified UK accountant checks your Self Assessment, quarterly updates and company year end against your books, queries anything odd, and files it for you wherever the rules let an accountant — and tells you when a return needs your own confirmation. VAT returns, payroll and CIS for subcontractors you pay are <a href="finrock-pricing.html#plans">extras</a>, only when you need them. They start when you subscribe, not during the trial. Have your own accountant? Switch ours off and invite yours in. Finrock itself prepares every return from your books, ready to file. Sending from the app switches on the day HMRC recognition lands — until then your own accountant, our accountant or you send the prepared figures. A company return needs an accountant or filing software: HMRC’s free company filing service closed on 31 March 2026.</p></details>
+      <details><summary>What does our accountant do, and does Finrock file to HMRC?</summary><p>A qualified UK accountant checks your Self Assessment, quarterly updates and company year end against your books, queries anything odd, and files it for you wherever the rules let an accountant — and tells you when a return needs your own confirmation. VAT returns, payroll and CIS for subcontractors you pay are <a href="finrock-pricing.html#plans">extras</a> you add to your plan, only when you need them. They start when you subscribe, not during the trial. Have your own accountant? Switch ours off and invite yours in. Finrock itself prepares every return from your books, ready to file. Sending from the app switches on the day HMRC recognition lands — until then your own accountant, our accountant or you send the prepared figures. A company return needs an accountant or filing software: HMRC’s free company filing service closed on 31 March 2026.</p></details>
       <details><summary>Am I in MTD, and what changes if I am?</summary><p>It’s decided by self-employment turnover plus gross rent, before expenses: over £50,000 for 2026/27, £30,000 from April 2027 and £20,000 from April 2028. Salary, pension and dividends don’t count. Inside MTD the plan also prepares your quarterly updates and VAT return, at <span data-plan-price="self_employed">£24.99</span> a month, or <span data-plan-price="self_employed_filed">£34.99</span> with our accountant. Moving up is one tap and your books, receipts and history carry straight over. <a href="mtd-check/">Check where you stand in 2 minutes</a>.</p></details>
       <details id="faq-both"><summary>I have a company and my own trade or lets. What do I pay?</summary><p>A Limited company plan includes your My Life workspace and your own Self Assessment for salary and dividends. Your own trade or lets are Sole trader &amp; Landlord, at <span data-plan-discount="company_own+sole_trader">£9.99</span> off beside a company. A second company is another company at the same price. <a href="#builder" data-wyp="ltd,trade">See what you’d pay</a>.</p>
         <div class="rows bundle">

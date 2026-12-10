@@ -1370,9 +1370,9 @@ function frHop(ph, i) {
 (function () {
   var box = document.getElementById('builder'); if (!box) return;
   var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var st = { life: false, trade: true, ltd: false, plus: false, over: false, n: 1, vat: false, pay: 0, payrun: false, cis: 0 }, shown = null, raf = 0, drawn = '';
+  var st = { kind: '', also: false, life: false, trade: false, ltd: false, plus: false, over: false, n: 1, vat: false, pay: 0, payrun: false, cis: 0 }, shown = null, raf = 0, drawn = '';
   var $ = function (id) { return document.getElementById(id); };
-  var totalEl = $('wyp-total'), rowsEl = $('wyp-rows'), incEl = $('wyp-inc'), src = $('wyp-prices') || document, go = $('wyp-go'), fine = $('wyp-fine'), mix = $('wyp-mix'), say = $('wyp-say'), per = $('wyp-per'), nEl = $('wyp-n');
+  var totalEl = $('wyp-total'), rowsEl = $('wyp-rows'), incEl = $('wyp-inc'), src = $('wyp-prices') || document, go = $('wyp-go'), fine = $('wyp-fine'), mix = $('wyp-mix'), say = $('wyp-say'), per = $('wyp-per'), nEl = $('wyp-n'), out = box.querySelector('.wyp-out'), kEl = box.querySelector('.wyp-k');
   // A plan's price in pence, from the page. Null when the page does not hold it, and then no total is shown.
   function P(id) {
     var els = src.querySelectorAll('[data-plan-price="' + id + '"]');
@@ -1401,7 +1401,14 @@ function frHop(ph, i) {
     if (st.ltd && !st.trade) add(['Your own My Life and Self Assessment for salary and dividends']);
     return out;
   }
+  // One kind is chosen, or none yet. A company may also have the person's own trade or lets beside it.
+  function sync() { st.life = st.kind === 'life'; st.ltd = st.kind === 'ltd'; st.trade = st.kind === 'trade' || (st.ltd && st.also); }
   function work() {
+    if (!st.kind) {
+      // Nothing tapped yet: no total and no guess, only where each kind starts.
+      var a = P('individual'), b = P('sole_trader'), c = P('company_own'); if (a === null || b === null || c === null) return null;
+      return { empty: true, total: null, rows: [['My Life', 'Free · Plus ' + fmt(a)], ['A trade or lets', 'from ' + fmt(b)], ['A limited company', 'from ' + fmt(c)]], inc: [], plan: '', acc: null };
+    }
     var acc = !root.classList.contains('acc-off'), trade = st.over ? 'self_employed' : 'sole_trader', tname = 'Sole trader & Landlord' + (st.over ? ' · MTD' : '');
     var rows = [], total, plan = '', own, ours, co = P('company_own'), coA = P('company_ours'), n = st.n;
     if (st.life) {
@@ -1414,7 +1421,7 @@ function frHop(ph, i) {
     if (st.ltd && st.trade) {
       own = P('company_own_and_' + trade); ours = P('company_ours_and_' + trade + '_filed'); var t = P(trade);
       if (own === null || ours === null || co === null || coA === null || t === null) return null;
-      rows.push(['Limited company' + (n > 1 ? ' × ' + n : ''), fmt(co * n)], [tname, fmt(t)], ['Kept together', '−' + fmt(co + t - own), 'save']);
+      rows.push(['Limited company' + (n > 1 ? ' × ' + n : ''), fmt(co * n)], [tname, fmt(t)], ['Together, you save', '−' + fmt(co + t - own), 'save']);
       own += (n - 1) * co; ours += (n - 1) * coA; plan = 'company_own_and_' + trade;
     } else if (st.ltd) {
       if (co === null || coA === null) return null;
@@ -1428,15 +1435,15 @@ function frHop(ph, i) {
     if (acc) rows.push(['Our accountant checks and files', '+' + fmt(ours - own)]);
     // The extras, from the one table plans.js keeps. Each is offered to the plans the comparison gives it to, and
     // payroll costs nothing while the person runs it themselves.
-    var X = window.frExtras || {}, can = extras(), extra = 0, add = function (label, minor) { extra += minor; rows.push([label, '+' + fmt(minor)]); };
+    var X = window.frExtras || {}, can = extras(), extra = 0, count = 0, add = function (label, minor) { extra += minor; count++; rows.push([label, '+' + fmt(minor)]); };
     if (can.vat && st.vat && X.vat) add('VAT returns filed by our accountant', X.vat);
     if (can.payroll && st.pay && st.payrun && X.payroll_person) add('Payroll, ' + st.pay + (st.pay === 1 ? ' person' : ' people'), st.pay * X.payroll_person);
     if (can.cis && st.cis && X.cis) add('CIS, ' + st.cis + (st.cis === 1 ? ' subcontractor' : ' subcontractors'), X.cis + Math.max(0, st.cis - (X.cis_included || 0)) * (X.cis_each || 0));
     rows.push(['My Life Plus', 'Included', 'inc']);
-    return { total: (acc ? ours : own) + extra, rows: rows, plan: plan, acc: acc, inc: includes(acc), extra: extra, x: [st.vat, st.pay, st.payrun, st.cis] };
+    return { total: (acc ? ours : own) + extra, rows: rows, plan: plan, acc: acc, inc: includes(acc), extra: extra, added: count, x: [st.vat, st.pay, st.payrun, st.cis] };
   }
-  // Which extras the chosen plans can take: VAT filing inside MTD or for a company, payroll for a company, CIS for any business.
-  function extras() { return { vat: !st.life && (st.ltd || (st.trade && st.over)), payroll: !st.life && st.ltd, cis: !st.life }; }
+  // Which extras the chosen plan can take: VAT filing inside MTD or for a company; payroll and CIS for any business.
+  function extras() { var biz = !!st.kind && !st.life; return { vat: biz && (st.ltd || (st.trade && st.over)), payroll: biz, cis: biz }; }
   function count(to) {
     cancelAnimationFrame(raf);
     if (calm || shown === null || shown === to || !to) { shown = to; totalEl.textContent = to ? fmt(to) : 'Free'; return; }
@@ -1450,14 +1457,16 @@ function frHop(ph, i) {
     raf = requestAnimationFrame(step);
   }
   function draw() {
-    [].forEach.call(box.querySelectorAll('.wyp-t'), function (b) { b.setAttribute('aria-pressed', !!st[b.getAttribute('data-w')]); });
+    sync();
+    [].forEach.call(box.querySelectorAll('.wyp-t'), function (b) { var on = b.getAttribute('data-w') === st.kind; b.setAttribute('aria-checked', on); b.tabIndex = on || !st.kind ? 0 : -1; });
+    $('wyp-also').setAttribute('aria-checked', st.also);
     [].forEach.call(box.querySelectorAll('.wyp-q'), function (q) { q.hidden = !st[q.getAttribute('data-for')]; });
     [].forEach.call(box.querySelectorAll('[data-plus]'), function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-plus') === '1') === st.plus); });
     [].forEach.call(box.querySelectorAll('[data-over]'), function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-over') === '1') === st.over); });
     box.setAttribute('data-life', st.life ? '1' : '0');
-    box.querySelector('.wyp-acc').hidden = st.life;
+    box.querySelector('.wyp-acc').hidden = st.life || !st.kind;
     nEl.textContent = st.n; box.querySelector('[data-step="-1"]').disabled = st.n <= 1; box.querySelector('[data-step="1"]').disabled = st.n >= 9;
-    var can = extras(), xd = $('wyp-x'); xd.hidden = st.life;
+    var can = extras(), xd = $('wyp-x'); xd.hidden = st.life || !st.kind;
     [].forEach.call(xd.querySelectorAll('.wyp-xr'), function (x) { x.hidden = !can[x.getAttribute('data-x')]; });
     $('wyp-vat').setAttribute('aria-checked', st.vat);
     $('wyp-pay').textContent = st.pay; $('wyp-cis').textContent = st.cis;
@@ -1465,8 +1474,8 @@ function frHop(ph, i) {
     [].forEach.call(xd.querySelectorAll('[data-payrun]'), function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-payrun') === '1') === st.payrun); });
     var X = window.frExtras || {};
     $('wyp-pay-h').textContent = st.payrun ? fmt(X.payroll_person || 0) + ' per person a month. Our accountant sends every pay run to HMRC on time.' : 'Free in the app. You send each pay run to HMRC yourself.';
-    var r = work(); if (!r || r.total === null) return;
-    var xs = $('wyp-x-sum'); xs.hidden = !r.extra; xs.textContent = r.extra ? '+' + fmt(r.extra) : '';
+    var r = work(); if (!r || (r.total === null && !r.empty)) return;
+    var xs = $('wyp-x-sum'); xs.hidden = !r.extra; xs.textContent = r.extra ? r.added + ' added · ' + fmt(r.extra) : '';
     // Drawn again only when the answer changed: the page's class changes as it scrolls, and the lines must not flicker.
     var sig = JSON.stringify([r, trial()]); if (sig === drawn) return; drawn = sig;
     rowsEl.innerHTML = '';
@@ -1477,43 +1486,56 @@ function frHop(ph, i) {
     });
     incEl.innerHTML = '';
     r.inc.forEach(function (x) { var li = document.createElement('li'); li.textContent = x[0]; if (x[1]) li.className = x[1]; incEl.appendChild(li); });
-    count(r.total); per.hidden = !r.total;
-    say.textContent = r.total ? fmt(r.total) + ' a month' : 'Free';
+    out.setAttribute('data-empty', r.empty ? '1' : '0'); kEl.textContent = r.empty ? 'Start here' : 'Your total';
+    if (r.empty) { cancelAnimationFrame(raf); shown = null; totalEl.textContent = 'Tap what you have'; } else count(r.total);
+    per.hidden = !r.total;
+    say.textContent = r.empty ? 'Tap what you have' : r.total ? fmt(r.total) + ' a month' : 'Free';
     var tr = trial();
-    go.textContent = st.life ? (st.plus ? 'Start with Plus' : 'Start free') : (tr ? 'Try ' + tr + ' free' : 'Start free');
+    go.textContent = r.empty ? 'Start free' : st.life ? (st.plus ? 'Start with Plus' : 'Start free') : (tr ? 'Try ' + tr + ' free' : 'Start free');
     go.href = go.href.split('?')[0] + (r.plan ? '?plan=' + r.plan + (r.acc === null ? '' : '&accountant=' + (r.acc ? 1 : 0)) : '');
-    fine.textContent = st.life ? (st.plus ? 'Includes VAT. Cancel any time.' : 'Free for good. No card.') : 'Includes VAT. No card to start' + (r.acc ? '; our accountant starts when you subscribe.' : '.');
+    fine.textContent = r.empty ? 'My Life is free for good. No card.' : st.life ? (st.plus ? 'Includes VAT. Cancel any time.' : 'Free for good. No card.') : 'Includes VAT. No card to start' + (r.acc ? '; our accountant starts when you subscribe.' : '.');
     mix.hidden = !(st.ltd && st.trade);
     bar();
   }
-  // On a phone the total is under the choices, so while the builder is on screen the bar at the foot of the screen
-  // carries it, and its button takes the same plan to sign-up. The bar steps aside when the builder's own button shows.
-  var mc = document.querySelector('.mcta'), mcP = mc && mc.querySelector('.p'), mcA = mc && mc.querySelector('a'), mcWas = mcP ? [mcP.innerHTML, mcA.href, mcA.textContent] : null, inBox = false;
+  // On a phone the total is under the choices, so while they are on screen the bar at the foot of the screen carries
+  // it, and its button takes the same plan to sign-up. There is no bar until something is tapped, none while the navy
+  // card is on screen (its own button is there), and the Ask button steps aside while the builder is on screen, so
+  // nothing stands on the card.
+  var mc = document.querySelector('.mcta'), mcP = mc && mc.querySelector('.p'), mcA = mc && mc.querySelector('a'), mcWas = mcP ? [mcP.innerHTML, mcA.href, mcA.textContent] : null, inBox = false, inCard = false;
   function bar() {
+    root.classList.toggle('wyp-nobar', !st.kind || inCard); root.classList.toggle('wyp-in', inBox);
     if (!mcWas) return;
-    var on = inBox;
+    var on = inBox && !!st.kind;
     if (!on) { if (mc.classList.contains('wyp-on')) { mc.classList.remove('wyp-on'); mcP.innerHTML = mcWas[0]; mcA.href = mcWas[1]; mcA.textContent = mcWas[2]; } return; }
     mc.classList.add('wyp-on'); mcP.textContent = ''; var b = document.createElement('b');
-    b.textContent = say.textContent === 'Free' ? 'Free' : totalEl.textContent && shown ? fmt(shown) + '/mo' : say.textContent;
+    b.textContent = say.textContent === 'Free' ? 'Free' : shown ? fmt(shown) + '/mo' : say.textContent;
     mcP.appendChild(b); mcP.appendChild(document.createTextNode('Your total')); mcA.href = go.href; mcA.textContent = go.textContent;
   }
-  if (mcWas && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { inBox = es[0].isIntersecting; bar(); }, { rootMargin: '-64px 0px -80px 0px' }).observe(box);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { inBox = es[0].isIntersecting; bar(); }, { rootMargin: '-64px 0px 0px 0px' }).observe(box);
+    new IntersectionObserver(function (es) { inCard = es[0].isIntersecting; bar(); }, { rootMargin: '-64px 0px 0px 0px' }).observe(out);
   }
-  function set(keys) { st.life = keys.indexOf('life') >= 0; st.trade = keys.indexOf('trade') >= 0; st.ltd = keys.indexOf('ltd') >= 0; draw(); }
+  function set(keys) { st.kind = keys.indexOf('ltd') >= 0 ? 'ltd' : keys[0]; st.also = st.kind === 'ltd' && keys.indexOf('trade') >= 0; draw(); }
   box.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('button'); if (!t) return;
     var w = t.getAttribute('data-w');
-    if (w === 'life') { st.life = true; st.trade = st.ltd = false; }
-    else if (w) { st.life = false; st[w] = !st[w]; if (!st.trade && !st.ltd) st[w] = true; }
+    if (w) st.kind = w;
+    else if (t.id === 'wyp-also') st.also = !st.also;
     else if (t.hasAttribute('data-plus')) st.plus = t.getAttribute('data-plus') === '1';
     else if (t.hasAttribute('data-over')) st.over = t.getAttribute('data-over') === '1';
     else if (t.hasAttribute('data-step')) st.n = Math.max(1, Math.min(9, st.n + (+t.getAttribute('data-step'))));
     else if (t.id === 'wyp-vat') st.vat = !st.vat;
     else if (t.hasAttribute('data-payrun')) st.payrun = t.getAttribute('data-payrun') === '1';
+    else if (t.classList.contains('wyp-i')) return;
     else if (t.hasAttribute('data-xstep')) { var k = t.getAttribute('data-xstep').split(':'); st[k[0]] = Math.max(0, Math.min(50, st[k[0]] + (+k[1]))); }
     else return;
     draw();
+  });
+  // The tiles are one choice: the arrow keys move it, as in any group of radio buttons.
+  box.querySelector('.wyp-tiles').addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
+    var ts = [].slice.call(box.querySelectorAll('.wyp-t')), i = ts.indexOf(document.activeElement); if (i < 0) return;
+    e.preventDefault(); var n = ts[(i + d + ts.length) % ts.length]; st.kind = n.getAttribute('data-w'); draw(); n.focus();
   });
   // A link to the builder may say what to open it on: the company-and-trade line opens it on both.
   document.addEventListener('click', function (e) {
@@ -1522,16 +1544,11 @@ function frHop(ph, i) {
     box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     var h = $('wyp-h'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
   });
-  // A price chip on an extra's row below opens the builder with that extra on, on a plan that can take it.
-  document.addEventListener('click', function (e) {
-    var c = e.target.closest && e.target.closest('[data-wyp-x]'); if (!c) return;
-    e.preventDefault(); var k = c.getAttribute('data-wyp-x');
-    st.life = false;
-    if (k === 'payroll') { st.ltd = true; st.pay = Math.max(1, st.pay); st.payrun = true; }
-    else if (k === 'vat') { if (!st.ltd) { st.trade = true; st.over = true; } st.vat = true; }
-    else { if (!st.ltd) st.trade = true; st.cis = Math.max(1, st.cis); }
-    $('wyp-x').open = true; draw();
-    box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  // An extra's (i) opens what it is, under its row.
+  box.addEventListener('click', function (e) {
+    var i = e.target.closest && e.target.closest('.wyp-i'); if (!i) return;
+    var p = $(i.getAttribute('aria-controls')), open = i.getAttribute('aria-expanded') !== 'true';
+    i.setAttribute('aria-expanded', open); if (p) p.hidden = !open;
   });
   // The link under the total opens the question that lists each mix of accountants.
   mix.addEventListener('click', function () { var d = document.getElementById('faq-both'); if (d) d.open = true; });
