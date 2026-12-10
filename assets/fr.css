@@ -3152,3 +3152,35 @@ html.cta-on .mcta,html.cta-on .mcta.show{transform:translateY(110%)!important}
 .plan.hot{background:radial-gradient(120% 60% at 105% -5%,rgba(124,131,255,.42),transparent 58%),radial-gradient(90% 50% at -10% 108%,rgba(244,162,59,.18),transparent 60%),#1e1b4b}
 .wyp-rows:empty{display:none}
 .wyp-out[data-empty="1"] .wyp-go{margin-top:20px}
+/* The builder is folded under its line until somebody opens it, since most visitors have one plan and its card above
+   already says the price. The line is the builder's door: its chevron turns, it takes the navy when open, the builder
+   slides down by its own height, and its tiles and total card rise in one after another. Folded, it takes no space. */
+button.wyp-lead{width:100%;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;overflow:hidden;isolation:isolate}
+.wyp-lead::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 140% at 105% -20%,rgba(124,131,255,.5),transparent 60%),radial-gradient(90% 120% at -10% 120%,rgba(244,162,59,.22),transparent 60%),#1e1b4b;opacity:0;transition:opacity .35s cubic-bezier(.16,1,.3,1)}
+.wyp-lead b,.wyp-lead small{transition:color .3s}
+.wyp-lead-i{transition:background .3s,transform .45s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.wyp-lead-a{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(30,27,75,.07);transition:transform .45s cubic-bezier(.16,1,.3,1),background .3s,color .3s}
+.wyp-lead-a [data-lucide]{width:18px;height:18px}
+.wyp-lead[aria-expanded="true"]{border-color:transparent;box-shadow:0 22px 40px -24px rgba(30,27,75,.8);scroll-margin-top:84px}
+.wyp-lead[aria-expanded="true"]::before{opacity:1}
+.wyp-lead[aria-expanded="true"] b{color:#fff}
+.wyp-lead[aria-expanded="true"] small{color:rgba(255,255,255,.75)}
+.wyp-lead[aria-expanded="true"] .wyp-lead-i{background:var(--or);color:#1e1b4b;transform:rotate(-8deg) scale(1.04);box-shadow:0 10px 20px -10px rgba(244,162,59,.9)}
+.wyp-lead[aria-expanded="true"] .wyp-lead-a{transform:rotate(180deg);background:rgba(255,255,255,.14);color:#fff}
+.wyp-lead{scroll-margin-top:84px}
+.wyp-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1)}
+.wyp-fold[data-open="1"]{grid-template-rows:1fr}
+.wyp-fold-in{min-height:0;overflow:hidden;overflow:clip;visibility:hidden;transition:visibility 0s .55s}
+.wyp-fold[data-open="1"] .wyp-fold-in{visibility:visible;transition:visibility 0s 0s}
+.wyp-fold #builder{margin-top:0;padding:clamp(22px,3vw,34px) 2px 30px}
+.wyp-fold[data-open="1"] .wyp-fold-in{overflow-clip-margin:24px}
+.wyp-fold[data-open="1"] .wyp h2,.wyp-fold[data-open="1"] .wyp-t,.wyp-fold[data-open="1"] .wyp-out{animation:wyp-rise .6s cubic-bezier(.16,1,.3,1) backwards}
+.wyp-fold[data-open="1"] .wyp-t:nth-child(1){animation-delay:.08s}
+.wyp-fold[data-open="1"] .wyp-t:nth-child(2){animation-delay:.14s}
+.wyp-fold[data-open="1"] .wyp-t:nth-child(3){animation-delay:.2s}
+.wyp-fold[data-open="1"] .wyp-out{animation-delay:.26s}
+@keyframes wyp-rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.wyp-fold .wyp h2{font-size:22px;letter-spacing:-.03em}
+@media(min-width:600px){.wyp-fold .wyp h2{font-size:26px}}
+.wyp-out[data-empty="1"] .wyp-total{color:rgba(255,255,255,.55)}
+@media(prefers-reduced-motion:reduce){.wyp-fold,.wyp-fold-in,.wyp-lead,.wyp-lead::before,.wyp-lead-i,.wyp-lead-a{transition:none}.wyp-fold[data-open="1"] .wyp h2,.wyp-fold[data-open="1"] .wyp-t,.wyp-fold[data-open="1"] .wyp-out{animation:none}}

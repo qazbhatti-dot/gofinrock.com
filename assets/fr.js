@@ -1502,14 +1502,14 @@ document.addEventListener('click', function (e) {
     });
     incEl.innerHTML = '';
     r.inc.forEach(function (x) { var li = document.createElement('li'); li.textContent = x[0]; if (x[1]) li.className = x[1]; incEl.appendChild(li); });
-    out.setAttribute('data-empty', r.empty ? '1' : '0'); kEl.textContent = r.empty ? 'Start here' : 'Your total';
-    if (r.empty) { cancelAnimationFrame(raf); shown = null; totalEl.textContent = 'Tap what you have'; } else count(r.total);
+    out.setAttribute('data-empty', r.empty ? '1' : '0'); kEl.textContent = 'Your total';
+    if (r.empty) { cancelAnimationFrame(raf); shown = null; totalEl.textContent = 'Shows here'; } else count(r.total);
     per.hidden = !r.total;
-    say.textContent = r.empty ? 'Tap what you have' : r.total ? fmt(r.total) + ' a month' : 'Free';
+    say.textContent = r.empty ? 'Your total shows here' : r.total ? fmt(r.total) + ' a month' : 'Free';
     var tr = trial();
     go.textContent = r.empty ? 'Start free' : st.life ? (st.plus ? 'Start with Plus' : 'Start free') : (tr ? 'Try ' + tr + ' free' : 'Start free');
     go.href = go.href.split('?')[0] + (r.plan ? '?plan=' + r.plan + (r.acc === null ? '' : '&accountant=' + (r.acc ? 1 : 0)) : '');
-    fine.textContent = r.empty ? 'Then add VAT, payroll or CIS, and the total adds up as you go.' : st.life ? (st.plus ? 'Includes VAT. Cancel any time.' : 'Free for good. No card.') : 'Includes VAT. No card to start' + (r.acc ? '; our accountant starts when you subscribe.' : '.');
+    fine.textContent = r.empty ? 'Tap one, then add VAT, payroll or CIS. It adds up as you go.' : st.life ? (st.plus ? 'Includes VAT. Cancel any time.' : 'Free for good. No card.') : 'Includes VAT. No card to start' + (r.acc ? '; our accountant starts when you subscribe.' : '.');
     mix.hidden = !(st.ltd && st.trade);
     bar();
   }
@@ -1517,7 +1517,7 @@ document.addEventListener('click', function (e) {
   // it, and its button takes the same plan to sign-up. There is no bar until something is tapped, none while the navy
   // card is on screen (its own button is there), and the Ask button steps aside while the builder is on screen, so
   // nothing stands on the card.
-  var mc = document.querySelector('.mcta'), mcP = mc && mc.querySelector('.p'), mcA = mc && mc.querySelector('a'), mcWas = mcP ? [mcP.innerHTML, mcA.href, mcA.textContent] : null, inBox = false, inCard = false;
+  var boxIo = null, mc = document.querySelector('.mcta'), mcP = mc && mc.querySelector('.p'), mcA = mc && mc.querySelector('a'), mcWas = mcP ? [mcP.innerHTML, mcA.href, mcA.textContent] : null, inBox = false, inCard = false;
   function bar() {
     root.classList.toggle('wyp-nobar', !st.kind || inCard); root.classList.toggle('wyp-in', inBox);
     if (!mcWas) return;
@@ -1528,9 +1528,25 @@ document.addEventListener('click', function (e) {
     mcP.appendChild(b); mcP.appendChild(document.createTextNode('Your total')); mcA.href = go.href; mcA.textContent = go.textContent;
   }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { inBox = es[0].isIntersecting; bar(); }, { rootMargin: '-64px 0px 0px 0px' }).observe(box);
+    boxIo = new IntersectionObserver(function (es) { inBox = es[0].isIntersecting && isOpen(); bar(); }, { rootMargin: '-64px 0px 0px 0px' }); boxIo.observe(box);
     new IntersectionObserver(function (es) { inCard = es[0].isIntersecting; bar(); }, { rootMargin: '-64px 0px 0px 0px' }).observe(out);
   }
+  // Most visitors have one plan and read its card above, so the builder stays folded under one line until somebody
+  // opens it. Folded, it is inert and out of the reading order; opening slides it down and brings the line to the top
+  // of the screen, so the tiles and the total arrive in view rather than below the fold.
+  var fold = $('wyp-fold'), lead = $('wyp-lead'), foldIn = fold && fold.firstElementChild;
+  function isOpen() { return !fold || fold.getAttribute('data-open') === '1'; }
+  function openFold(on, scroll) {
+    if (!fold || on === isOpen()) return;
+    fold.setAttribute('data-open', on ? '1' : '0'); lead.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) foldIn.removeAttribute('inert'); else foldIn.setAttribute('inert', '');
+    if (!on) { inBox = false; bar(); }
+    // Watching again answers at once, so the bar and the Ask button learn the builder is now on screen.
+    else if (boxIo) setTimeout(function () { boxIo.unobserve(box); boxIo.observe(box); }, calm ? 0 : 560);
+    if (on && scroll) lead.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }
+  if (lead) lead.addEventListener('click', function () { openFold(!isOpen(), true); });
+  if (location.hash === '#builder') openFold(true, false);
   function set(keys) { st.kind = keys.indexOf('ltd') >= 0 ? 'ltd' : keys[0]; st.also = st.kind === 'ltd' && keys.indexOf('trade') >= 0; draw(); }
   box.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('button'); if (!t) return;
@@ -1556,7 +1572,7 @@ document.addEventListener('click', function (e) {
   // A link to the builder may say what to open it on: the company-and-trade line opens it on both.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-wyp]'); if (!a) return;
-    e.preventDefault(); set(a.getAttribute('data-wyp').split(','));
+    e.preventDefault(); openFold(true, false); set(a.getAttribute('data-wyp').split(','));
     box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     var h = $('wyp-h'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
   });

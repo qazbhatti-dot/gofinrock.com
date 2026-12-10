@@ -25,10 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fr.css?v=20261210f">
+<link rel="stylesheet" href="assets/fr.css?v=20261210g">
 <script src="assets/icons.js?v=20261210b" defer></script>
 <script src="assets/plans.js?v=20261210a" defer></script>
-<script src="assets/fr.js?v=20261210f" defer></script>
+<script src="assets/fr.js?v=20261210g" defer></script>
 <script src="assets/fr-analytics.js?v=20261029g"></script>
 </head>
 <body>
@@ -133,11 +133,11 @@
       </div>
     </div>
     <p class="note center">Prices include VAT. Business plans are free for <span data-plan-trial="sole_trader">30 days</span>, no card; our accountant starts when you subscribe. <a href="mtd-check/">Not sure if you’re in MTD? Check in 2 minutes</a></p>
-    <a class="wyp-lead" href="#builder"><span class="wyp-lead-i"><i data-lucide="calculator"></i></span><span><b>VAT, payroll, CIS, or a company and your own trade?</b><small>Add them and see your exact total a month</small></span><i data-lucide="arrow-down" class="wyp-lead-a"></i></a>
+    <button class="wyp-lead" id="wyp-lead" type="button" aria-expanded="false" aria-controls="wyp-fold"><span class="wyp-lead-i"><i data-lucide="calculator"></i></span><span><b>More than one plan, or VAT, payroll or CIS?</b><small>Work out your exact total a month</small></span><span class="wyp-lead-a"><i data-lucide="chevron-down"></i></span></button>
+    <div class="wyp-fold" id="wyp-fold" data-open="0"><div class="wyp-fold-in" inert>
     <div class="wyp" id="builder" aria-labelledby="wyp-h">
       <div class="wyp-pick">
-        <h2 id="wyp-h">Work out your exact total</h2>
-        <p class="wyp-sub">Tap what you have, add VAT, payroll or CIS, and see one total a month.</p>
+        <h2 id="wyp-h">What do you have?</h2>
         <div class="wyp-tiles" role="radiogroup" aria-label="What you have">
           <button type="button" class="wyp-t" role="radio" data-w="life" aria-checked="false"><i data-lucide="wallet"></i><b><span class="wl">Just my own money</span><span class="ws">My money</span></b><span class="wyp-p"><span><strong>Free</strong></span><small>Plus <span data-plan-price="individual">£4.99</span></small></span></button>
           <button type="button" class="wyp-t" role="radio" data-w="trade" aria-checked="false"><i data-lucide="hammer"></i><b><span class="wl">A trade or lets</span><span class="ws">Trade or lets</span></b><span class="wyp-p"><span><small>from</small> <strong data-plan-price="sole_trader">£14.99</strong></span><small>a month</small></span></button>
@@ -180,17 +180,18 @@
         </details>
       </div>
       <div class="wyp-out" data-empty="1">
-        <p class="wyp-k">Start here</p>
-        <p class="wyp-total" aria-hidden="true"><span id="wyp-total">Tap what you have</span><small id="wyp-per" hidden>/mo</small></p>
-        <p class="wyp-sr" id="wyp-say" role="status">Tap what you have</p>
+        <p class="wyp-k">Your total</p>
+        <p class="wyp-total" aria-hidden="true"><span id="wyp-total">Shows here</span><small id="wyp-per" hidden>/mo</small></p>
+        <p class="wyp-sr" id="wyp-say" role="status">Your total shows here</p>
         <ul class="wyp-rows" id="wyp-rows"></ul>
         <ul class="wyp-inc" id="wyp-inc"></ul>
         <a class="btn btn-or wyp-go" id="wyp-go" href="https://app.gofinrock.com/register">Start free</a>
-        <p class="wyp-fine" id="wyp-fine">Then add VAT, payroll or CIS, and the total adds up as you go.</p>
+        <p class="wyp-fine" id="wyp-fine">Tap one, then add VAT, payroll or CIS. It adds up as you go.</p>
         <a class="wyp-mix" id="wyp-mix" href="#faq-both" hidden>Our accountant on only one of them? See each price</a>
       </div>
       <p id="wyp-prices" hidden><span data-plan-trial="sole_trader">30 days</span><span data-plan-price="individual">£4.99</span><span data-plan-price="sole_trader">£14.99</span><span data-plan-price="sole_trader_filed">£24.99</span><span data-plan-price="self_employed">£24.99</span><span data-plan-price="self_employed_filed">£34.99</span><span data-plan-price="company_own">£39.99</span><span data-plan-price="company_ours">£49.99</span><span data-plan-price="company_own_and_sole_trader">£44.99</span><span data-plan-price="company_own_and_self_employed">£54.99</span><span data-plan-price="company_ours_and_sole_trader_filed">£64.99</span><span data-plan-price="company_ours_and_self_employed_filed">£74.99</span></p>
     </div>
+    </div></div>
     <details class="cmpd">
       <summary>Compare everything <i data-lucide="chevron-down"></i></summary>
       <div class="cmp-m" aria-label="Compare plans"></div>
