@@ -3120,7 +3120,7 @@ html.cta-on .mcta,html.cta-on .mcta.show{transform:translateY(110%)!important}
 /* On a wide screen the total stays beside you while the extras are opened below the fold. */
 @media(min-width:900px){.wyp{align-items:start}.wyp-out{position:sticky;top:96px;align-self:start}}
 /* Depth and motion on the builder. The total card has light in it rather than flat navy; a chosen segment's navy slides to the answer; a total that changes gives a small lift; a line the tap added eases in. Each is still under reduced motion. */
-.wyp-out{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(120% 70% at 105% -5%,rgba(124,131,255,.42),transparent 58%),radial-gradient(90% 60% at -10% 110%,rgba(244,162,59,.2),transparent 60%),#1e1b4b;box-shadow:0 30px 60px -30px rgba(30,27,75,.75),inset 0 0 0 1px rgba(255,255,255,.08)}
+.wyp-out{isolation:isolate;overflow:hidden;background:radial-gradient(120% 70% at 105% -5%,rgba(124,131,255,.42),transparent 58%),radial-gradient(90% 60% at -10% 110%,rgba(244,162,59,.2),transparent 60%),#1e1b4b;box-shadow:0 30px 60px -30px rgba(30,27,75,.75),inset 0 0 0 1px rgba(255,255,255,.08)}
 .wyp-total{transform-origin:left bottom}
 .wyp-total.bump{animation:wyp-bump .42s cubic-bezier(.16,1,.3,1)}
 @keyframes wyp-bump{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
