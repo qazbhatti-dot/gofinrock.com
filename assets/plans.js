@@ -12,6 +12,17 @@
      data-accountant-steps="sole_trader"      what our accountant does, step by step
    It also leaves window.frPlanPrice(id, fallback) for scripts that write prices into sentences. */
 (function () {
+  // The extras our accountant can take on are not in the plans list, so their prices are kept here and nowhere else:
+  // the pricing page's rows, its comparison and "What you'd pay" all read this table (window.frExtras, in pence;
+  // cis_included is a count). Should the list ever send an `extras` object with these keys, its values are used.
+  //   data-extra="vat"            a price from the table, "£10"
+  //   data-extra-n="cis_included" a count from the table, "5"
+  var EX = window.frExtras = { vat: 1000, payroll_person: 500, cis: 1500, cis_included: 5, cis_each: 300 };
+  function fillExtras() {
+    [].forEach.call(document.querySelectorAll('[data-extra]'), function (el) { var v = EX[el.getAttribute('data-extra')]; if (typeof v === 'number') el.textContent = money(v, 'GBP'); });
+    [].forEach.call(document.querySelectorAll('[data-extra-n]'), function (el) { var v = EX[el.getAttribute('data-extra-n')]; if (typeof v === 'number') el.textContent = v; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillExtras); else fillExtras();
   var URL = 'https://app.gofinrock.com/api/public/plans?country=GB', byId = {}, done = false;
   function money(minor, cur) {
     var v = minor / 100, whole = Math.round(v) === v;
@@ -84,6 +95,7 @@
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (j) {
       clearTimeout(t); if (!j || !j.plans || !j.plans.length) return;
+      if (j.extras) { for (var k in EX) if (typeof j.extras[k] === 'number') EX[k] = j.extras[k]; fillExtras(); }
       index(j.plans); done = true;
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
       try { document.dispatchEvent(new CustomEvent('frplans')); } catch (e) {}
