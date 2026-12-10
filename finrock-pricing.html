@@ -25,9 +25,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fr.css?v=20261210j">
+<link rel="stylesheet" href="assets/fr.css?v=20261210k">
 <script src="assets/icons.js?v=20261210b" defer></script>
-<script src="assets/plans.js?v=20261210a" defer></script>
+<script src="assets/plans.js?v=20261210b" defer></script>
 <script src="assets/fr.js?v=20261210i" defer></script>
 <script src="assets/fr-analytics.js?v=20261029g"></script>
 </head>
@@ -82,6 +82,7 @@
 </section>
 <section class="sec" id="plans" style="padding-top:clamp(20px,3vw,36px)">
   <div class="wrap">
+    <div class="period" id="period" role="radiogroup" aria-label="Pay by the month or the year" hidden><button type="button" role="radio" aria-checked="true" data-period="month">Monthly</button><button type="button" role="radio" aria-checked="false" data-period="year">Yearly <em>2 months free</em></button></div>
     <div class="plans plans3" style="margin-top:0" id="cards">
       <div class="plan" data-plan="life" data-short="My Life" data-plus="0">
         <h3>My Life<span class="lp-on"> Plus</span></h3>

@@ -34,7 +34,7 @@
       var p = plans[i]; if (!p || !p.id || typeof p.price_minor !== 'number') continue;
       byId[p.id] = p;
       if (p.filed_upgrade && p.filed_upgrade.id && typeof p.filed_upgrade.price_minor === 'number') {
-        var f = p.filed_upgrade; byId[f.id] = byId[f.id] || { id: f.id, price_minor: f.price_minor, currency: p.currency };
+        var f = p.filed_upgrade; byId[f.id] = byId[f.id] || { id: f.id, price_minor: f.price_minor, currency: p.currency, yearly_minor: f.yearly_minor };
         byId[p.id + '#adds'] = { price_minor: f.price_minor - p.price_minor, currency: p.currency };
       }
     }
@@ -87,6 +87,24 @@
     var ab = String(pair || '').split('+'), a = byId[ab[0]], b = byId[ab[1]], c = byId[ab[0] + '_and_' + ab[1]];
     return a && b && c ? money(a.price_minor + b.price_minor - c.price_minor, c.currency) : null;
   }
+  // By the month or by the year. The cards switch only when the list sends a yearly price for every price they show
+  // (yearly_minor, worked out and sold by the app: nothing here multiplies), so the switch stays hidden until then.
+  var per = 'month';
+  function period() {
+    var sw = document.getElementById('period'), cards = document.getElementById('cards'); if (!sw || !cards) return;
+    var els = cards.querySelectorAll('[data-plan-price]'), all = els.length > 0;
+    [].forEach.call(els, function (el) { var p = byId[el.getAttribute('data-plan-price')]; if (!p || typeof p.yearly_minor !== 'number') all = false; });
+    if (!all) { sw.hidden = true; per = 'month'; return; }
+    sw.hidden = false; cards.setAttribute('data-period', per);
+    [].forEach.call(els, function (el) { var p = byId[el.getAttribute('data-plan-price')]; el.textContent = money(per === 'year' ? p.yearly_minor : p.price_minor, p.currency); });
+    [].forEach.call(cards.querySelectorAll('.price small'), function (el) { el.textContent = per === 'year' ? '/yr' : '/mo'; });
+    [].forEach.call(sw.querySelectorAll('[data-period]'), function (b) { b.setAttribute('aria-checked', b.getAttribute('data-period') === per ? 'true' : 'false'); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#period [data-period]'); if (!b) return;
+    per = b.getAttribute('data-period') === 'year' ? 'year' : 'month'; period();
+  });
+  document.addEventListener('frplans', period);
   window.frPlanDiscount = function (pair, fallback) { return discount(pair) || fallback; };
   window.frPlanPrice = function (id, fallback) { var p = byId[id]; return p ? money(p.price_minor, p.currency) : fallback; };
   if (!window.fetch) return;
