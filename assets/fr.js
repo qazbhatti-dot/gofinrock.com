@@ -202,8 +202,6 @@
     if (m) { root.classList.toggle('mtd-on', m.getAttribute('data-mtd') === '1'); [].forEach.call(m.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === m); }); setCta(); }
   });
   addEventListener('load', function () { try { if (document.querySelector('.acc-sw') && sessionStorage.getItem('fr-acc') === '0') setAcc(false); } catch (e) {} });
-  // The comparison opens on its chosen plan.
-  [].forEach.call(document.querySelectorAll('details.cmpd'), function (d) { d.addEventListener('toggle', function () { var s = d.querySelector('.chips [aria-selected="true"]'); if (s) s.parentNode.scrollLeft = s.offsetLeft - (s.parentNode.clientWidth - s.offsetWidth) / 2; }); });
   // A row of plan chips: one is chosen, and what it chooses is shown under it. The chosen chip is brought to the middle.
   function chipRow(labels, onPick, first) {
     var row = document.createElement('div'), btns = [];
@@ -1560,7 +1558,19 @@ document.addEventListener('click', function (e) {
     else if (boxIo) setTimeout(function () { boxIo.unobserve(box); boxIo.observe(box); }, calm ? 0 : 560);
     if (on && scroll) lead.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   }
-  if (lead) lead.addEventListener('click', function () { openFold(!isOpen(), true); });
+  // Under the cards one box holds the two things a card cannot say: the builder and the full comparison. Each row
+  // opens its own panel in place, and opening one closes the other, so the page never stacks the two.
+  var cFold = $('cmp-fold'), cLead = $('cmp-lead');
+  function cmpOpen() { return !!cFold && cFold.getAttribute('data-open') === '1'; }
+  function openCmp(on) {
+    if (!cFold || on === cmpOpen()) return;
+    cFold.setAttribute('data-open', on ? '1' : '0'); cLead.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) cFold.firstElementChild.removeAttribute('inert'); else cFold.firstElementChild.setAttribute('inert', '');
+  }
+  var group = lead && lead.parentNode;
+  function toTop() { if (group) group.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
+  if (lead) lead.addEventListener('click', function () { var on = !isOpen(); if (on) openCmp(false); openFold(on, false); if (on) toTop(); });
+  if (cLead) cLead.addEventListener('click', function () { var on = !cmpOpen(); if (on) openFold(false, false); openCmp(on); if (on) toTop(); });
   if (location.hash === '#builder') openFold(true, false);
   function set(keys) { st.kind = keys.indexOf('ltd') >= 0 ? 'ltd' : keys[0]; st.also = st.kind === 'ltd' && keys.indexOf('trade') >= 0; draw(); }
   box.addEventListener('click', function (e) {
@@ -1587,7 +1597,7 @@ document.addEventListener('click', function (e) {
   // A link to the builder may say what to open it on: the company-and-trade line opens it on both.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-wyp]'); if (!a) return;
-    e.preventDefault(); openFold(true, false); set(a.getAttribute('data-wyp').split(','));
+    e.preventDefault(); openCmp(false); openFold(true, false); set(a.getAttribute('data-wyp').split(','));
     box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     var h = $('wyp-h'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
   });

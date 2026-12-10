@@ -25,10 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fr.css?v=20261210h">
+<link rel="stylesheet" href="assets/fr.css?v=20261210i">
 <script src="assets/icons.js?v=20261210b" defer></script>
 <script src="assets/plans.js?v=20261210a" defer></script>
-<script src="assets/fr.js?v=20261210h" defer></script>
+<script src="assets/fr.js?v=20261210i" defer></script>
 <script src="assets/fr-analytics.js?v=20261029g"></script>
 </head>
 <body>
@@ -133,7 +133,10 @@
       </div>
     </div>
     <p class="note center">Prices include VAT. Business plans are free for <span data-plan-trial="sole_trader">30 days</span>, no card; our accountant starts when you subscribe. <a href="mtd-check/">Not sure if you’re in MTD? Check in 2 minutes</a></p>
-    <button class="wyp-lead" id="wyp-lead" type="button" aria-expanded="false" aria-controls="wyp-fold"><span class="wyp-lead-i"><i data-lucide="calculator"></i></span><span><b>More than one plan, or VAT, payroll or CIS?</b><small>Work out your exact total a month</small></span><span class="wyp-lead-a"><i data-lucide="chevron-down"></i></span></button>
+    <div class="more" role="group" aria-label="More on the plans">
+      <button class="wyp-lead" id="wyp-lead" type="button" aria-expanded="false" aria-controls="wyp-fold"><span class="wyp-lead-i"><i data-lucide="calculator"></i></span><span><b>More than one plan, or VAT, payroll or CIS?</b><small>Work out your exact total a month</small></span><span class="wyp-lead-a"><i data-lucide="chevron-down"></i></span></button>
+      <button class="wyp-lead" id="cmp-lead" type="button" aria-expanded="false" aria-controls="cmp-fold"><span class="wyp-lead-i"><i data-lucide="list-checks"></i></span><span><b>Compare every feature</b><small>Every plan, line by line</small></span><span class="wyp-lead-a"><i data-lucide="chevron-down"></i></span></button>
+    </div>
     <div class="wyp-fold" id="wyp-fold" data-open="0"><div class="wyp-fold-in" inert>
     <div class="wyp" id="builder" aria-labelledby="wyp-h">
       <div class="wyp-pick">
@@ -192,8 +195,8 @@
       <p id="wyp-prices" hidden><span data-plan-trial="sole_trader">30 days</span><span data-plan-price="individual">£4.99</span><span data-plan-price="sole_trader">£14.99</span><span data-plan-price="sole_trader_filed">£24.99</span><span data-plan-price="self_employed">£24.99</span><span data-plan-price="self_employed_filed">£34.99</span><span data-plan-price="company_own">£39.99</span><span data-plan-price="company_ours">£49.99</span><span data-plan-price="company_own_and_sole_trader">£44.99</span><span data-plan-price="company_own_and_self_employed">£54.99</span><span data-plan-price="company_ours_and_sole_trader_filed">£64.99</span><span data-plan-price="company_ours_and_self_employed_filed">£74.99</span></p>
     </div>
     </div></div>
-    <details class="cmpd">
-      <summary>Compare everything <i data-lucide="chevron-down"></i></summary>
+    <div class="wyp-fold cmp-fold" id="cmp-fold" data-open="0"><div class="wyp-fold-in" inert><div class="cmp-body">
+      <h2 class="sr-only" id="cmp-h">Compare every feature</h2>
       <div class="cmp-m" aria-label="Compare plans"></div>
     <div class="tblw">
       <table class="tbl">
@@ -225,7 +228,7 @@
         </tbody>
       </table>
     </div>
-    </details>
+    </div></div></div>
   </div>
 </section>
 <section class="sec" id="faq" style="padding-top:0">
