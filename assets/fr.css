@@ -3119,3 +3119,18 @@ html.cta-on .mcta,html.cta-on .mcta.show{transform:translateY(110%)!important}
 }
 /* On a wide screen the total stays beside you while the extras are opened below the fold. */
 @media(min-width:900px){.wyp{align-items:start}.wyp-out{position:sticky;top:96px;align-self:start}}
+/* Depth and motion on the builder. The total card has light in it rather than flat navy; a chosen segment's navy slides to the answer; a total that changes gives a small lift; a line the tap added eases in. Each is still under reduced motion. */
+.wyp-out{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(120% 70% at 105% -5%,rgba(124,131,255,.42),transparent 58%),radial-gradient(90% 60% at -10% 110%,rgba(244,162,59,.2),transparent 60%),#1e1b4b;box-shadow:0 30px 60px -30px rgba(30,27,75,.75),inset 0 0 0 1px rgba(255,255,255,.08)}
+.wyp-total{transform-origin:left bottom}
+.wyp-total.bump{animation:wyp-bump .42s cubic-bezier(.16,1,.3,1)}
+@keyframes wyp-bump{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
+.wyp-rows li.nw{animation:wyp-in .38s cubic-bezier(.16,1,.3,1) both}
+@keyframes wyp-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@supports selector(:has(*)){
+ .wyp-seg{position:relative}
+ .wyp-seg::before{content:'';position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 10px)/2);border-radius:10px;background:var(--ind);box-shadow:0 8px 16px -10px rgba(30,27,75,.7);transition:transform .32s cubic-bezier(.16,1,.3,1)}
+ .wyp-seg:has(>button:nth-child(2)[aria-pressed="true"])::before{transform:translateX(calc(100% + 4px))}
+ .wyp-seg>button{position:relative;z-index:1}
+ .wyp-seg>button[aria-pressed="true"]{background:transparent;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.wyp-total.bump,.wyp-rows li.nw{animation:none}.wyp-seg::before{transition:none}}

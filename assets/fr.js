@@ -1370,7 +1370,7 @@ function frHop(ph, i) {
 (function () {
   var box = document.getElementById('builder'); if (!box) return;
   var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var st = { kind: '', also: false, life: false, trade: false, ltd: false, plus: false, over: false, n: 1, vat: false, pay: 0, payrun: false, cis: 0 }, shown = null, raf = 0, drawn = '';
+  var st = { kind: '', also: false, life: false, trade: false, ltd: false, plus: false, over: false, n: 1, vat: false, pay: 0, payrun: false, cis: 0 }, shown = null, raf = 0, drawn = '', seen = null;
   var $ = function (id) { return document.getElementById(id); };
   var totalEl = $('wyp-total'), rowsEl = $('wyp-rows'), incEl = $('wyp-inc'), src = $('wyp-prices') || document, go = $('wyp-go'), fine = $('wyp-fine'), mix = $('wyp-mix'), say = $('wyp-say'), per = $('wyp-per'), nEl = $('wyp-n'), out = box.querySelector('.wyp-out'), kEl = box.querySelector('.wyp-k');
   // A plan's price in pence, from the page. Null when the page does not hold it, and then no total is shown.
@@ -1448,6 +1448,7 @@ function frHop(ph, i) {
     cancelAnimationFrame(raf);
     if (calm || shown === null || shown === to || !to) { shown = to; totalEl.textContent = to ? fmt(to) : 'Free'; return; }
     var from = shown, t0 = 0; shown = to;
+    totalEl.parentNode.classList.remove('bump'); void totalEl.parentNode.offsetWidth; totalEl.parentNode.classList.add('bump');
     var step = function (t) {
       if (!t0) t0 = t;
       var k = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - k, 3);
@@ -1479,9 +1480,12 @@ function frHop(ph, i) {
     var xs = $('wyp-x-sum'); xs.hidden = !r.extra; xs.textContent = r.extra ? r.added + ' added · ' + fmt(r.extra) : '';
     // Drawn again only when the answer changed: the page's class changes as it scrolls, and the lines must not flicker.
     var sig = JSON.stringify([r, trial()]); if (sig === drawn) return; drawn = sig;
+    // A line that was not on the card a moment ago eases in, so the eye finds what the tap added.
+    var had = seen; seen = {};
     rowsEl.innerHTML = '';
     r.rows.forEach(function (row) {
-      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b');
+      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'), key = row[0].split(',')[0];
+      seen[key] = 1; if (had && !had[key] && !calm) li.className = 'nw';
       a.textContent = row[0]; b.textContent = row[1]; if (row[2]) b.className = row[2];
       li.appendChild(a); li.appendChild(b); rowsEl.appendChild(li);
     });
