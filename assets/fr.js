@@ -85,8 +85,8 @@
       if (trade && over === null) { out.innerHTML = 'One more — is your <b>self-employed and rental income together</b> over £50,000?'; pick(null); return; }
       if (sel.ltd) {
         k = 'ltd';
-        if (trade && over) msg = '<b>Limited company</b> · <span class="num">' + P('company_own', '£39.99') + '</span>/mo per company, plus your own trade and lets as <b>Sole trader &amp; Landlord · MTD</b> at ' + D('company_own+self_employed') + ' off: <span class="num">' + P('company_own_and_self_employed', '£54.99') + '</span> in all when your own accountant files. Our accountant on the company is £10 more.';
-        else if (trade) msg = '<b>Limited company</b> · <span class="num">' + P('company_own', '£39.99') + '</span>/mo per company, plus your own trade and lets as <b>Sole trader &amp; Landlord</b> at ' + D('company_own+sole_trader') + ' off: <span class="num">' + P('company_own_and_sole_trader', '£44.99') + '</span> in all when your own accountant files, <span class="num">' + P('company_ours_and_sole_trader', '£54.99') + '</span> with ours. Your My Life is included.';
+        if (trade && over) msg = '<b>Limited company</b> · <span class="num">' + P('company_own', '£39.99') + '</span>/mo per company, plus your own self-employment and lets as <b>Sole trader &amp; Landlord · MTD</b> at ' + D('company_own+self_employed') + ' off: <span class="num">' + P('company_own_and_self_employed', '£54.99') + '</span> in all when your own accountant files. Our accountant on the company is £10 more.';
+        else if (trade) msg = '<b>Limited company</b> · <span class="num">' + P('company_own', '£39.99') + '</span>/mo per company, plus your own self-employment and lets as <b>Sole trader &amp; Landlord</b> at ' + D('company_own+sole_trader') + ' off: <span class="num">' + P('company_own_and_sole_trader', '£44.99') + '</span> in all when your own accountant files, <span class="num">' + P('company_ours_and_sole_trader', '£54.99') + '</span> with ours. Your My Life is included.';
         else msg = '<b>Limited company</b> · <span class="num">' + P('company_own', '£39.99') + '</span>/mo per company when your own accountant files, <span class="num">' + P('company_ours', '£49.99') + '</span> with our accountant. Your My Life is included.';
       } else {
         if (trade) k = over ? 'se' : 'st'; else k = 'life';
@@ -227,40 +227,55 @@
     var hs = tb.querySelectorAll('thead th');
     [].forEach.call(tb.querySelectorAll('tbody tr'), function (tr) { [].forEach.call(tr.cells, function (td, i) { if (i && hs[i]) td.setAttribute('data-l', hs[i].textContent); }); });
   });
-  // On a phone the plan comparison is one plan at a time. It is built from the table a wide screen shows, so the two
-  // can never say different things, and a price the table is given later is given to the chips as well.
+  // On a phone the plan comparison is one plan at a time, built from the table a wide screen shows, so the two can
+  // never say different things, and a price the table is given later is given to the panes as well. Each plan leads
+  // with what is its own. A tier inside a plan (Plus, over £50,000) marks its own lines rather than asking for a second
+  // switch, since the two sides differ by a line or two; and the My Life a business plan includes is one line, opened
+  // on a tap, so a company's list opens on the company and not on bills and road tax.
   var cm = document.querySelector('.cmp-m'), tb = document.querySelector('.tbl');
   if (cm && tb) {
-    var ths = tb.querySelectorAll('thead th'), trs = tb.querySelectorAll('tbody tr'), panes = [], labels = [], hot = 0;
-    for (var c = 1; c < ths.length; c++) {
-      labels.push(ths[c].firstChild.textContent); if (/MTD/.test(ths[c].textContent)) hot = c - 1;
-      var inc = '', exc = '';
-      [].forEach.call(trs, function (tr) {
-        var td = tr.cells[c], name = tr.cells[0].innerHTML;
-        if (td.classList.contains('n')) exc += '<li>' + name + '</li>';
-        else inc += '<li><span>' + name + '</span>' + (td.classList.contains('y') ? '' : '<b>' + td.innerHTML + '</b>') + '</li>';
+    var ths = tb.querySelectorAll('thead th'), trs = [].filter.call(tb.querySelectorAll('tbody tr'), function (tr) { return !tr.classList.contains('grp'); });
+    var cellOf = function (tr, c) { var td = tr.cells[c]; return { n: td.classList.contains('n'), y: td.classList.contains('y'), h: td.innerHTML, t: td.textContent.trim() }; };
+    var low = function (h) { return h.replace(/^([A-Z])(?=[a-z])/, function (m) { return m.toLowerCase(); }); };
+    var priceOf = function (c) { var sp = ths[c].querySelector('span'); return sp ? sp.innerHTML : ''; };
+    // [name, the plan's column, its tier's column (0 for none), the tier's mark, the price line]
+    var plans = [
+      ['My Life', 1, 2, 'Plus', '<b>Free</b><small>or Plus at </small><b>' + priceOf(2) + '</b><small>/mo</small>'],
+      ['Sole trader & Landlord', 3, 4, 'Over £50,000', '<b>' + priceOf(3) + '</b><small>/mo · over £50,000 </small><b>' + priceOf(4) + '</b>'],
+      ['Company', 5, 0, '', '<b>' + priceOf(5) + '</b><small>/mo per company</small>']
+    ];
+    var g = 1, seg = document.createElement('div'), panes = [];
+    seg.className = 'seg3'; seg.setAttribute('role', 'tablist');
+    var show = function () {
+      [].forEach.call(seg.children, function (x, i) { x.setAttribute('aria-selected', i === g); x.tabIndex = i === g ? 0 : -1; });
+      panes.forEach(function (p, j) { p.classList.toggle('on', j === g); });
+    };
+    plans.forEach(function (pl, pi) {
+      var own = '', lifeIn = '', exc = '', isLife = pi === 0;
+      trs.forEach(function (tr) {
+        var name = tr.cells[0].innerHTML, a = cellOf(tr, pl[1]), b = pl[2] ? cellOf(tr, pl[2]) : null, life = tr.hasAttribute('data-life');
+        if (!isLife && life) { if (!a.n) lifeIn += '<li>' + name + '</li>'; return; }
+        if (a.n && (!b || b.n)) { exc += '<li>' + name + '</li>'; return; }
+        var val = a.n ? (b.y ? '' : b.h) : (a.y ? '' : a.h), tag = '';
+        if (a.n) tag = pl[3];
+        else if (b && !b.n && b.t !== a.t) tag = pl[3] + ': ' + (b.y ? 'no limit' : low(b.h));
+        own += '<li><span>' + name + '</span>' + (val ? '<b>' + val + '</b>' : '') + (tag ? '<em>' + tag + '</em>' : '') + '</li>';
       });
       var pane = document.createElement('div'); pane.className = 'cmp-pane'; pane.setAttribute('role', 'tabpanel');
-      pane.innerHTML = '<ul class="cmp-in">' + inc + '</ul>' + (exc ? '<p class="cmp-h">Not in this plan</p><ul class="cmp-out">' + exc + '</ul>' : '');
-      panes.push(pane);
-    }
-    // Three plans, as on the cards; My Life and the trade plan each have a second side (Plus, inside MTD).
-    var groups = [[0, 1, 'Free', 'Plus'], [2, 3, 'Under £50,000', 'Over £50,000 · MTD'], [4]], names = ['My Life', 'Trade & lets', 'Company'], g = 1, side = [0, 0, 0];
-    var seg = document.createElement('div'); seg.className = 'seg3'; seg.setAttribute('role', 'tablist');
-    var subs = groups.map(function (gr, gi) {
-      if (gr.length < 3) return null;
-      var s = document.createElement('div'); s.className = 'seg2'; s.setAttribute('role', 'tablist');
-      [gr[2], gr[3]].forEach(function (lab, k) { var x = document.createElement('button'); x.type = 'button'; x.setAttribute('role', 'tab'); x.textContent = lab; x.addEventListener('click', function () { side[gi] = k; show(); }); s.appendChild(x); });
-      return s;
+      var html = '<p class="cmp-price">' + pl[4] + '</p><ul class="cmp-in">' + own + '</ul>';
+      if (lifeIn) html += '<details class="cmp-life"><summary><span class="cmp-life-i" aria-hidden="true"></span><span>Your own money, with My Life Plus<small>Every account, bills, renewals, scans, net worth</small></span><b>Included</b></summary><ul class="cmp-in">' + lifeIn + '</ul></details>';
+      if (isLife) html += '<button type="button" class="cmp-up">Self-employed or a landlord? <b>See Sole trader &amp; Landlord</b></button>';
+      else if (exc) html += '<p class="cmp-h">Not in this plan</p><ul class="cmp-out">' + exc + '</ul>';
+      pane.innerHTML = html; panes.push(pane);
+      var x = document.createElement('button'); x.type = 'button'; x.setAttribute('role', 'tab'); x.textContent = pl[0];
+      x.addEventListener('click', function () { g = pi; show(); }); seg.appendChild(x);
     });
-    var show = function () {
-      [].forEach.call(seg.children, function (x, i) { x.setAttribute('aria-selected', i === g); });
-      subs.forEach(function (s, i) { if (!s) return; s.classList.toggle('on', i === g); [].forEach.call(s.children, function (x, k) { x.setAttribute('aria-selected', k === side[i]); }); });
-      var col = groups[g][groups[g].length > 2 ? side[g] : 0];
-      panes.forEach(function (p, j) { p.classList.toggle('on', j === col); });
-    };
-    names.forEach(function (nm, i) { var x = document.createElement('button'); x.type = 'button'; x.setAttribute('role', 'tab'); x.textContent = nm; x.addEventListener('click', function () { g = i; show(); }); seg.appendChild(x); });
-    cm.appendChild(seg); subs.forEach(function (s) { if (s) cm.appendChild(s); }); panes.forEach(function (p) { cm.appendChild(p); }); show();
+    seg.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); g = (g + d + plans.length) % plans.length; show(); seg.children[g].focus();
+    });
+    cm.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.cmp-up')) { g = 1; show(); seg.children[1].focus(); } });
+    cm.appendChild(seg); panes.forEach(function (p) { cm.appendChild(p); }); show();
   }
   // Three or more plan cards are one card at a time on a phone, chosen from the same chips, each with its name and price.
   var planTabs = [];
@@ -381,7 +396,7 @@
     ["How do I get started with Finrock?", "It takes about three minutes:\n\n1. Press **Start free** at the top of the page. My Life is free for good, and the business plans start with a free trial. Neither needs a card.\n2. Answer a few questions about how you earn: a job, a trade, a let or a company.\n3. Connect your bank, and each transaction arrives with a suggested category for you to confirm."],
     ["How do I connect my bank?", "On a new account, Home leads with **Connect your bank**.\n\n1. Pick your bank.\n2. Approve access in your own banking app.\n3. New transactions appear in Activity within a few minutes.\n\nMost UK banks are supported. If an account can't be connected, you can import a statement instead."],
     ["Is bank access safe?", "Yes. The connection is read-only, through a regulated Open Banking provider.\n\n- Finrock can read your accounts, balances and transactions\n- It can never move, send or withdraw money\n- You approve access in your own banking app, and we never see your bank login"],
-    ["Does Finrock file my tax return?", "Finrock prepares your Self Assessment, Making Tax Digital quarterly updates and VAT return from your books, ready to file.\n\n**Filing with HMRC**\nFinrock can’t send returns to HMRC itself yet. We’re working through HMRC’s software recognition process, and the app will tell you when direct filing is switched on.\n\n**Until then, you can:**\n- File the prepared figures yourself in your HMRC online account\n- Ask your own accountant to file them\n- Add our accountant for £10 a month on your own trade and lets: a qualified UK accountant checks every return against your books, queries anything odd, and files it for you wherever the rules let an accountant, and tells you when a return needs your own confirmation"],
+    ["Does Finrock file my tax return?", "Finrock prepares your Self Assessment, Making Tax Digital quarterly updates and VAT return from your books, ready to file.\n\n**Filing with HMRC**\nFinrock can’t send returns to HMRC itself yet. We’re working through HMRC’s software recognition process, and the app will tell you when direct filing is switched on.\n\n**Until then, you can:**\n- File the prepared figures yourself in your HMRC online account\n- Ask your own accountant to file them\n- Add our accountant for £10 a month on your own self-employment and lets: a qualified UK accountant checks every return against your books, queries anything odd, and files it for you wherever the rules let an accountant, and tells you when a return needs your own confirmation"],
     ["Can my accountant use it too?", "Yes. Invite your accountant from **Filing & deadlines**, under **Change who files**.\n\n- Choose **Business only** or **My whole tax return**\n- They get a portal of their own and see the same figures you do\n- They suggest changes for you to accept or decline\n- You can disconnect them at any time"]
   ];
   var TOUCH = !!(window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches);

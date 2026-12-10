@@ -3184,3 +3184,31 @@ button.wyp-lead{width:100%;font:inherit;text-align:left;cursor:pointer;-webkit-t
 @media(min-width:600px){.wyp-fold .wyp h2{font-size:26px}}
 .wyp-out[data-empty="1"] .wyp-total{color:rgba(255,255,255,.55)}
 @media(prefers-reduced-motion:reduce){.wyp-fold,.wyp-fold-in,.wyp-lead,.wyp-lead::before,.wyp-lead-i,.wyp-lead-a{transition:none}.wyp-fold[data-open="1"] .wyp h2,.wyp-fold[data-open="1"] .wyp-t,.wyp-fold[data-open="1"] .wyp-out{animation:none}}
+/* Compare everything, one plan at a time on a phone: the plan's price leads, its own lines follow, a tier's lines wear
+   the tier's mark (Plus, over £50,000) instead of a second switch, and the My Life a business plan includes is one
+   navy line that opens on a tap. On a wide screen the table's rows sit under three headings. */
+.tbl tr.grp th{padding:22px 16px 8px;text-align:left;position:sticky;left:0;background:#fff;font:700 11.5px/1 Inter,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--ind);border-bottom:1px solid rgba(30,27,75,.14)}
+@media(hover:hover){.tbl tbody tr.grp:hover th{background:#fff}}
+.cmp-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;margin:2px 0 10px;padding-bottom:12px;border-bottom:1px solid rgba(20,22,28,.08)}
+.cmp-price b{font:700 26px/1 var(--disp);letter-spacing:-.03em;color:var(--ink)}
+.cmp-price small{font-size:14px;color:var(--mute)}
+.cmp-in li em{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;border:1px solid rgba(30,27,75,.22);background:rgba(30,27,75,.05);font:600 12.5px/1.6 Inter,sans-serif;font-style:normal;color:var(--ind);vertical-align:1px;white-space:nowrap}
+.cmp-life{margin:14px 0 4px;border-radius:18px;color:#fff;overflow:hidden;background:radial-gradient(120% 140% at 105% -20%,rgba(124,131,255,.5),transparent 60%),radial-gradient(90% 120% at -10% 120%,rgba(244,162,59,.2),transparent 60%),#1e1b4b;box-shadow:0 18px 36px -24px rgba(30,27,75,.8)}
+.cmp-life>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;cursor:pointer}
+.cmp-life>summary::-webkit-details-marker{display:none}
+.cmp-life>summary>span:nth-child(2){flex:1;min-width:0;font:700 15px/1.3 var(--disp);letter-spacing:-.01em}
+.cmp-life>summary small{display:block;margin-top:2px;font:500 12.5px/1.35 Inter,sans-serif;color:rgba(255,255,255,.72)}
+.cmp-life>summary>b{flex:0 0 auto;padding:4px 10px;border-radius:99px;background:var(--or);color:#1e1b4b;font:700 12.5px/1.2 Inter,sans-serif}
+.cmp-life-i{flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/%3E%3Cpath d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.cmp-life[open] .cmp-life-i{transform:rotate(-8deg)}
+.cmp-life>summary:focus-visible{outline:3px solid var(--or);outline-offset:-3px;border-radius:18px}
+.cmp-life .cmp-in{padding:2px 14px 12px}
+.cmp-life .cmp-in li{color:rgba(255,255,255,.9);font-size:14.5px}
+.cmp-life .cmp-in li:before{border-color:#9fe3b9}
+.cmp-life[open] .cmp-in li{animation:wyp-in .38s cubic-bezier(.16,1,.3,1) backwards}
+.cmp-up{display:flex;flex-wrap:wrap;gap:4px;width:100%;margin-top:14px;padding:14px 16px;border-radius:16px;border:1.5px dashed rgba(30,27,75,.25);background:rgba(30,27,75,.03);font:500 14.5px/1.35 Inter,sans-serif;color:var(--ink2);text-align:left;cursor:pointer}
+.cmp-up b{color:var(--ind)}
+.cmp-up b::after{content:' →'}
+.cmp-up:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:759px){.cmp-m .seg3 button{min-height:48px;padding:4px 6px;line-height:1.15;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.cmp-life[open] .cmp-in li{animation:none}.cmp-life-i{transition:none}}
