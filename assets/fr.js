@@ -556,11 +556,11 @@
   function tick() { pop(520, 760, 0.07, 0.05); }
   function chime() { pop(380, 1040, 0.16, 0.16); setTimeout(function () { pop(620, 1480, 0.14, 0.09); }, 70); }
   /* An answer writes itself in over about a second, word by word, as if typed; links and bold are in place from the start. */
-  /* A thinking row becomes the answer: the mark that thought beside the dots stops and stands over the bubble, as the
-     app's chat sets its mark above what it says. */
+  /* A thinking row becomes the answer in the same place: the mark that thought beside the dots stays beside the bubble
+     and greets the answer, its sparkles popping back in, as the app's chat hands over. */
   function settle(m) {
     if (!m || !m.classList || !m.classList.contains('wait')) return;
-    m.classList.remove('wait', 'slow'); var k = m.querySelector('.fr-cp-wm'); if (k) k.className = k.className.replace('fr-mk-thinking', 'fr-mk-still');
+    m.classList.remove('wait', 'slow'); var k = m.querySelector('.fr-cp-wm'); if (k) k.className = k.className.replace('fr-mk-thinking', 'fr-mk-arrive');
   }
   function reveal(el, html, log) {
     settle(el.parentNode); el.innerHTML = html; el.__full = html;
@@ -683,8 +683,8 @@
     function view(v) { [].forEach.call(panel.children, function (c) { c.hidden = c.getAttribute('data-v') !== v; }); if (v === 'home') panel.firstChild.scrollTop = 0; if (AI) keep(v === 'chat'); if (v === 'chat') { release(); logEnd = true; log.scrollTop = log.scrollHeight; } }
     function say(who, text) {
       var m = document.createElement('div'), wait = text === null; m.className = 'fr-cp-m ' + who + (wait ? ' wait' : '');
-      /* Every answer has the mark over it. While one is coming the mark thinks beside the dots, with no bubble; a wait
-         that runs on says what is happening, as the app does after a second and a half. */
+      /* Every answer stands beside the mark. While one is coming the mark thinks in that place beside the dots, with no
+         bubble; a wait that runs on says what is happening, as the app does after a second and a half. */
       m.innerHTML = (who === 'bot' ? mark(wait ? 'thinking' : 'still', 'fr-cp-wm') : '') + '<div>' + (wait ? '<span class="fr-cp-dots"><i></i><i></i><i></i></span>' + (AI ? '<span class="fr-cp-think">Looking that up…</span>' : '') : who === 'bot' ? fmt(text) : txt(text)) + '</div>';
       log.appendChild(m); endBtn.hidden = !log.querySelector('.fr-cp-m.user');
       if (wait) setTimeout(function () { if (m.classList.contains('wait')) m.classList.add('slow'); }, 1500);

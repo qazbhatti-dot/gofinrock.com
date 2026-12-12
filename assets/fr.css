@@ -3249,10 +3249,14 @@ button.wyp-lead{width:100%;font:inherit;text-align:left;cursor:pointer;-webkit-t
 /* Ask Finrock wears the app's own face (the owner, 12 Dec 2026): the Finrock mark, three white peaks, the orange peak
    and two gold sparkles on the navy tile the app icon is, drawn by fr.js (mark). On the navy launcher, hero and header
    the tile is a shade lighter, with a hairline of light and a gold halo, so its edge holds against the navy behind it.
-   The peaks never move; the sparkles think. Each answer has the mark over it, as in the app: it thinks beside the dots
-   while the answer is coming, then stands still above the bubble. */
+   The peaks never move; the sparkles think, as in the app's own chat (index.css there, "The Finrock mark"). Each answer
+   stands beside the mark. While it is coming the mark in that same place thinks: the big sparkle breathes and glints,
+   the small one drifts round it, a gold glow breathes round the tile and a sheen crosses it. The answer lands with a
+   gold flash behind the peaks and a ring of gold going out from the tile, its sparkles popping back in. The panel's
+   corner pops them in and twinkles as it opens. History is drawn still, and nothing moves under reduced motion. */
 span.fr-mk{position:relative;display:grid;place-items:center;flex:none;width:100%;height:100%;box-sizing:border-box;overflow:hidden;border-radius:28%;background:linear-gradient(160deg,#0a0d24 0%,#1e1b4b 70%,#1e1b4b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-span.fr-mk svg{display:block;width:66%;height:66%;margin-top:4%}
+span.fr-mk{isolation:isolate}
+span.fr-mk svg{position:relative;z-index:1;display:block;width:66%;height:66%;margin-top:4%}
 .fr-mk .sp{transform-box:fill-box;transform-origin:center}
 .fr-chat span.fr-mk,.fr-cp-hero span.fr-mk,.fr-cp-head span.fr-mk{background:linear-gradient(160deg,#121540 0%,#2b2870 65%,#3a3794 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 18px rgba(232,163,23,.28)}
 /* The launcher, the hero's corner and the header hold the tile where the white disc stood. */
@@ -3260,9 +3264,11 @@ span.fr-mk svg{display:block;width:66%;height:66%;margin-top:4%}
 .fr-cp-hero .fr-cp-mark{width:48px;height:48px;background:none;border-radius:28%;box-shadow:none}
 .fr-cp-head span.fr-cp-av{position:relative;display:block;overflow:visible;background:none;border-radius:28%;box-shadow:none}
 .fr-cp-head span.fr-cp-on{position:absolute;right:-3px;top:-3px;display:block;width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px #15133a}
-/* The mark stands over an answer rather than beside it, so the answer has the panel's width. */
-.fr-cp-offer,.fr-cp-more{margin-left:0}
-.fr-cp-m.bot:not(.wait){flex-direction:column;align-items:flex-start;gap:6px}
+/* An answer stands beside its mark, top to top, and what follows it (an offer, a pair of buttons) lines up under
+   the answer's bubble. */
+.fr-cp-m.bot{align-items:flex-start;gap:10px}
+.fr-cp-m.bot.wait{align-items:center}
+.fr-cp-offer,.fr-cp-more{margin-left:34px}
 .fr-cp-m.bot>div:last-child{border-radius:6px 18px 18px 18px}
 .fr-cp-m.bot.wait>div:last-child{border-radius:0}
 /* The wait: the mark thinking and the dots beside it as one wave in the AI marker's gold, no bubble; past a second
@@ -3276,18 +3282,28 @@ span.fr-cp-wm{width:24px;height:24px}
 .fr-cp-m.slow .fr-cp-think{display:inline}
 .fr-cp-m.slow .fr-cp-dots{display:none}
 @keyframes frmk-twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}45%{transform:scale(.45) rotate(45deg);opacity:.55}60%{transform:scale(1.25) rotate(90deg);opacity:1}}
-@keyframes frmk-pop{from{transform:scale(0) rotate(-60deg);opacity:0}70%{transform:scale(1.25) rotate(8deg);opacity:1}to{transform:none;opacity:1}}
-@keyframes frmk-sheen{from{transform:translateX(-120%) skewX(-20deg)}55%,to{transform:translateX(220%) skewX(-20deg)}}
-@keyframes frmk-glow{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 0 rgba(232,163,23,0)}50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 10px 2px rgba(232,163,23,.45)}}
+@keyframes frmk-breathe{0%,100%{transform:scale(.85) rotate(0);filter:drop-shadow(0 0 0 rgba(232,163,23,0))}50%{transform:scale(1.2) rotate(45deg);filter:drop-shadow(0 0 3px rgba(255,205,90,.95))}}
+/* The small sparkle's round: under the big one to its left and back over, kept clear of the peaks and inside the tile. */
+@keyframes frmk-drift{0%,100%{transform:translate(0,0) scale(1) rotate(0);opacity:1}25%{transform:translate(-11px,4px) scale(.6) rotate(90deg);opacity:.7}50%{transform:translate(-22px,-3px) scale(1.15) rotate(180deg);opacity:1}75%{transform:translate(-11px,-8px) scale(.7) rotate(270deg);opacity:.8}}
+@keyframes frmk-pop{from{transform:scale(0) rotate(-60deg);opacity:0}70%{transform:scale(1.35) rotate(8deg);opacity:1}to{transform:none;opacity:1}}
+@keyframes frmk-sheen{from{transform:translateX(-120%) skewX(-20deg)}50%,to{transform:translateX(240%) skewX(-20deg)}}
+@keyframes frmk-glow{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 0 rgba(232,163,23,0)}50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 12px 3px rgba(232,163,23,.5)}}
+@keyframes frmk-flash{from{opacity:0;transform:scale(.4)}30%{opacity:1}to{opacity:0;transform:scale(1.6)}}
+@keyframes frmk-ring{from{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 0 rgba(232,163,23,.7)}to{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 10px rgba(232,163,23,0)}}
 @media(prefers-reduced-motion:no-preference){
+ .fr-mk-arrive{animation:frmk-ring .7s cubic-bezier(.16,1,.3,1) backwards}
+ /* A round burst centred on the sparkles' corner, fading to nothing inside its own circle, so no edge of it shows. */
+ .fr-mk-arrive::after{content:'';position:absolute;left:2%;top:-42%;width:140%;height:140%;border-radius:50%;pointer-events:none;opacity:0;z-index:0;background:radial-gradient(closest-side,rgba(255,214,120,.95),rgba(232,163,23,.45) 45%,transparent);animation:frmk-flash .65s ease-out}
+ .fr-mk-arrive .sp{animation:frmk-pop .56s cubic-bezier(.22,1.2,.36,1) 80ms backwards}
+ .fr-mk-arrive .sp2{animation-delay:.22s}
  .fr-mk-greet .sp{animation:frmk-pop .52s cubic-bezier(.22,1.2,.36,1) .15s backwards,frmk-twinkle 1.6s ease-in-out .7s 3}
  .fr-mk-greet .sp2{animation-delay:.27s,1.5s}
  .fr-chat:hover .fr-mk .sp{animation:frmk-twinkle 1.6s ease-in-out}
  .fr-chat:hover .fr-mk .sp2{animation-delay:.25s}
- .fr-mk-thinking{animation:frmk-glow 1.8s ease-in-out infinite}
- .fr-mk-thinking::after{content:'';position:absolute;inset:0;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:frmk-sheen 2.4s ease-in-out infinite}
- .fr-mk-thinking .sp{animation:frmk-twinkle 1.6s ease-in-out infinite}
- .fr-mk-thinking .sp2{animation-delay:.8s}
+ .fr-mk-thinking{animation:frmk-glow 1.6s ease-in-out infinite}
+ .fr-mk-thinking::after{content:'';position:absolute;inset:0;width:45%;pointer-events:none;z-index:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);animation:frmk-sheen 2s ease-in-out infinite}
+ .fr-mk-thinking .sp{animation:frmk-breathe 1.6s ease-in-out infinite}
+ .fr-mk-thinking .sp2{animation:frmk-drift 2.4s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){.fr-cp-dots i{animation:none;opacity:.7}}
 /* A question just asked stands at the top of the log with room under it for the answer (fr.js, hold): the log is
