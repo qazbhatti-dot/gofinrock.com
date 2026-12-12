@@ -664,7 +664,9 @@
       if (!log.clientHeight) return;
       if (held) {
         if (!held.isConnected) { release(); log.scrollTop = log.scrollHeight; return; }
-        if (show && show.nodeType === 1) { var b = show.offsetTop + show.offsetHeight + GAP - log.clientHeight; if (b > log.scrollTop + 1) log.scrollTo({ top: b, behavior: REDUCED ? 'auto' : 'smooth' }); }
+        /* Measured from where the question is being lifted to, not from where the smooth scroll has got to: the dots
+           added straight after the question would otherwise stop the lift short and leave the answer below the panel. */
+        if (show && show.nodeType === 1) { var b = show.offsetTop + show.offsetHeight + GAP - log.clientHeight; if (b > Math.max(log.scrollTop, heldAt) + 1) log.scrollTo({ top: b, behavior: REDUCED ? 'auto' : 'smooth' }); }
         offer(); return;
       }
       if (logEnd || show) log.scrollTop = log.scrollHeight;
