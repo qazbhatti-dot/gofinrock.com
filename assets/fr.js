@@ -384,8 +384,22 @@
   var loaded = false, wantOpen = false, T, tawkAt = 0;
   /* Our own launcher: a pill in the site's colours with the Finrock mark. Tawk's default bubble stays hidden. */
   var me = document.querySelector('script[src*="fr.js"]'), icon = (me ? me.getAttribute('src').replace(/fr\.js.*$/, '') : 'assets/') + 'favicon.svg';
+  /* The assistant's face is the Finrock mark itself, as the app's chat wears it: the three white peaks, the orange
+     peak and the two gold sparkles on the navy tile the app icon is, drawn here so nothing is fetched. The peaks never
+     move; the sparkles do the thinking. mood is still, greet (the sparkles pop in and twinkle as the panel opens) or
+     thinking (they twinkle in turn, a gold glow breathes and a sheen crosses the tile while an answer is coming). */
+  function mark(mood, cls) {
+    return '<span class="fr-mk fr-mk-' + (mood || 'still') + (cls ? ' ' + cls : '') + '" aria-hidden="true"><svg viewBox="0 -19 84 75.2" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-40.81 -146.87)"><g fill="#fff">' +
+      '<path d="M62.57,203l24.78-40.52a2.06,2.06,0,0,1,.22.25q2.66,4.34,5.29,8.68a.69.69,0,0,1,0,.64c-2.85,4.7-5.72,9.38-8.64,14.16-1-1.55-1.88-3-2.85-4.64L79.87,184q-5.28,8.59-10.54,17.2c-.29.48-.56,1-.88,1.44a.67.67,0,0,1-.45.27C66.24,203,64.48,203,62.57,203Z"/>' +
+      '<path d="M40.81,202.8l34-55.93,3.41,5.61c1.36,2.25,2.74,4.5,4.09,6.76a1,1,0,0,1,.08.82c-3.9,6.47-8.13,12.65-12.06,19.11,0,0,0,0-.15.13-1.27-2.09-2.24-3.86-3.56-6l-.6,1q-8.49,14-17,28a1.14,1.14,0,0,1-1.13.61C45.59,202.78,43.28,202.8,40.81,202.8Z"/>' +
+      '<path d="M96.38,178.11c1.84,3,3.61,5.93,5.41,8.82a.86.86,0,0,1,0,1q-4.17,6.76-8.31,13.56c-.06.1-.14.2-.24.35l-2.84-4.62c-.78,1.29-1.53,2.51-2.28,3.73-.35.57-.69,1.15-1.06,1.7a.67.67,0,0,1-.46.27c-1.7,0-3.41,0-5.11,0a1.52,1.52,0,0,1-.27-.06Z"/></g>' +
+      '<path fill="#f6921a" d="M99.82,203l5.58-9.09L111,203Z"/>' +
+      '<path class="sp" fill="#e8a317" d="M108.55,128.8C108.55,137.3 112.55,141.3 121.05,141.3C112.55,141.3 108.55,145.3 108.55,153.8C108.55,145.3 104.55,141.3 96.05,141.3C104.55,141.3 108.55,137.3 108.55,128.8Z"/>' +
+      '<path class="sp sp2" fill="#e8a317" d="M119.12,149.67C119.12,153.14 120.75,154.77 124.22,154.77C120.75,154.77 119.12,156.4 119.12,159.87C119.12,156.4 117.49,154.77 114.02,154.77C117.49,154.77 119.12,153.14 119.12,149.67Z"/>' +
+      '</g></svg></span>';
+  }
   var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fr-chat'; btn.setAttribute('data-chat', ''); btn.setAttribute('aria-label', 'Ask Finrock');
-  btn.innerHTML = '<span class="fr-chat-mark"><img src="' + icon + '" alt="" width="26" height="24"></span><span class="fr-chat-label">Ask Finrock</span><span class="fr-chat-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="fr-chat-close">Close</span><i></i>';
+  btn.innerHTML = '<span class="fr-chat-mark">' + mark('still') + '</span><span class="fr-chat-label">Ask Finrock</span><span class="fr-chat-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="fr-chat-close">Close</span><i></i>';
   function add() { document.body.appendChild(btn); } if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
   /* The pill opens our own help panel first: start a chat, six common questions answered in place, or the contact form.
      Nothing is fetched from Tawk until Start conversation is pressed. */
@@ -542,16 +556,22 @@
   function tick() { pop(520, 760, 0.07, 0.05); }
   function chime() { pop(380, 1040, 0.16, 0.16); setTimeout(function () { pop(620, 1480, 0.14, 0.09); }, 70); }
   /* An answer writes itself in over about a second, word by word, as if typed; links and bold are in place from the start. */
+  /* A thinking row becomes the answer: the mark that thought beside the dots stops and stands over the bubble, as the
+     app's chat sets its mark above what it says. */
+  function settle(m) {
+    if (!m || !m.classList || !m.classList.contains('wait')) return;
+    m.classList.remove('wait', 'slow'); var k = m.querySelector('.fr-cp-wm'); if (k) k.className = k.className.replace('fr-mk-thinking', 'fr-mk-still');
+  }
   function reveal(el, html, log) {
-    el.innerHTML = html; el.__full = html;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    settle(el.parentNode); el.innerHTML = html; el.__full = html;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (log && log.__follow) log.__follow(); return; }
     var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, total = 0;
     while ((n = w.nextNode())) { nodes.push([n, n.nodeValue]); total += n.nodeValue.length; n.nodeValue = ''; }
     var shown = 0, step = Math.max(3, Math.ceil(total / 55));
     (function frame() {
       shown += step; var left = shown;
       nodes.forEach(function (x) { var k = Math.max(0, Math.min(x[1].length, left)); x[0].nodeValue = x[1].slice(0, k); left -= x[1].length; });
-      if (log) log.scrollTop = log.scrollHeight;
+      if (log && log.__follow) log.__follow();
       if (shown < total) requestAnimationFrame(frame);
     })();
   }
@@ -588,10 +608,10 @@
 
   function build() {
     var base = icon.replace(/assets\/favicon\.svg$/, ''), BK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
-    var AV = '<span class="fr-cp-av"><img src="' + icon + '" alt="" width="32" height="29"></span>';
+    var AV = '<span class="fr-cp-av">' + mark('still') + '<span class="fr-cp-on"></span></span>';
     var XX = '<button type="button" class="fr-cp-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     panel = document.createElement('div'); panel.className = 'fr-cp'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Finrock help'); panel.tabIndex = -1;
-    panel.innerHTML = '<div class="fr-cp-home" data-v="home"><div class="fr-cp-hero">' + XX + '<span class="fr-cp-mark"><img src="' + icon + '" alt="" width="22" height="20"></span><h2>Hi there 👋</h2>' +
+    panel.innerHTML = '<div class="fr-cp-home" data-v="home"><div class="fr-cp-hero">' + XX + '<span class="fr-cp-mark">' + mark('greet') + '</span><h2>Hi there 👋</h2>' +
       '<p class="fr-cp-in">Ask anything about Finrock: plans and prices, banking, tax, invoices or your account.</p></div>' +
       '<button type="button" class="fr-cp-askcard" data-chat><span><b>' + (AI ? 'Ask Finrock' : 'Chat with the team') + '</b><small>' + (AI ? 'Instant answers, any time of day' : 'A person from Finrock replies here') + '</small></span><i>' + CH + '</i></button>' +
       '<div class="fr-cp-card fr-cp-list"><h3>Popular questions</h3>' + QA.map(function (x, i) { return '<button type="button" class="fr-cp-q" data-q="' + i + '"><span>' + txt(x[0]) + '</span>' + CH + '</button>'; }).join('') + '</div>' +
@@ -609,11 +629,67 @@
       '<div class="fr-cp-done" hidden><svg class="fr-cp-tick" viewBox="0 0 52 52" width="64" height="64" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M15 27l7.5 7.5L37.5 19"/></svg><h3>Message sent</h3><p>Thanks. Your message is with the Finrock team, and they’ll reply to you by email as soon as they can.</p><button type="button" class="fr-cp-send" data-to="home">Back to chat</button></div></div>';
     document.body.appendChild(panel);
     var log = panel.querySelector('.fr-cp-log'), endBtn = panel.querySelector('[data-end]'), sup = panel.querySelector('.fr-cp-sup'), form = sup.querySelector('form'), done = sup.querySelector('.fr-cp-done'), status = sup.querySelector('.fr-cp-status'), lastQ = '';
-    function view(v) { [].forEach.call(panel.children, function (c) { c.hidden = c.getAttribute('data-v') !== v; }); if (v === 'home') panel.firstChild.scrollTop = 0; if (AI) keep(v === 'chat'); if (v === 'chat') log.scrollTop = log.scrollHeight; }
+    /* A question just asked is lifted to the top of the log with the room under it left empty for its answer, as the
+       app's chat does: the eye stays on what was asked and the answer writes itself downwards from there, rather than
+       pushing the question up and out of sight. The room is made by a marker the log's ::after places one screen below
+       the question (--fr-reach), so the log can always scroll the question to its top, and an answer growing, or a
+       bubble emptied as it types itself in, never moves anything under the reader; once the answer runs past the
+       marker the log simply grows. An answer longer than the panel is read from its top, and the round button takes
+       the reader to its end. A question held at the top is put back there when the panel changes size (a phone's
+       keyboard, a window resized) unless the reader has scrolled away from it. Anything else new keeps the log at its
+       end, as before. */
+    var GAP = 12, held = null, heldAt = null, logEnd = true, restoring = false;
+    var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var jump = document.createElement('button'); jump.type = 'button'; jump.className = 'fr-cp-jump'; jump.hidden = true; jump.setAttribute('aria-label', 'Go to the end of the answer');
+    jump.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>';
+    panel.querySelector('[data-v="chat"] .fr-cp-foot').appendChild(jump);
+    function reach() { if (held) log.style.setProperty('--fr-reach', (heldAt + log.clientHeight - 1) + 'px'); }
+    function release() { held = null; heldAt = null; log.classList.remove('held'); log.style.removeProperty('--fr-reach'); }
+    /* How much of the conversation itself is below the panel, leaving out the empty room under a held question: the
+       button is offered for an answer that runs on, never for blank space. */
+    function below() {
+      var end = log.lastElementChild; if (!end) return 0;
+      return end.offsetTop + end.offsetHeight - log.scrollTop - log.clientHeight;
+    }
+    function offer() { var show = below() > 160; if (jump.hidden === show) jump.hidden = !show; }
+    function hold(q) {
+      held = q; log.classList.add('held'); jump.hidden = true;
+      heldAt = Math.max(0, q.offsetTop - GAP); reach();
+      log.scrollTo({ top: heldAt, behavior: REDUCED ? 'auto' : 'smooth' });
+    }
+    /* After anything new: under a held question an element that must be seen (a form, a pair of buttons) is brought
+       into view and the button is offered for what runs past the panel; otherwise the log stays at its end. */
+    function follow(show) {
+      if (!log.clientHeight) return;
+      if (held) {
+        if (!held.isConnected) { release(); log.scrollTop = log.scrollHeight; return; }
+        if (show && show.nodeType === 1) { var b = show.offsetTop + show.offsetHeight + GAP - log.clientHeight; if (b > log.scrollTop + 1) log.scrollTo({ top: b, behavior: REDUCED ? 'auto' : 'smooth' }); }
+        offer(); return;
+      }
+      if (logEnd || show) log.scrollTop = log.scrollHeight;
+    }
+    log.__follow = function () { follow(); };
+    jump.addEventListener('click', function () { release(); logEnd = true; jump.hidden = true; log.scrollTo({ top: log.scrollHeight, behavior: REDUCED ? 'auto' : 'smooth' }); });
+    log.addEventListener('scroll', function () { if (!held) logEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 24; offer(); }, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      if (!log.clientHeight) return;
+      if (held && held.isConnected) {
+        var still = Math.abs(log.scrollTop - heldAt) <= 96;
+        if (still) heldAt = Math.max(0, held.offsetTop - GAP);
+        reach(); if (still) log.scrollTop = heldAt;
+        offer();
+      } else if (logEnd) log.scrollTop = log.scrollHeight;
+    }).observe(log);
+    function view(v) { [].forEach.call(panel.children, function (c) { c.hidden = c.getAttribute('data-v') !== v; }); if (v === 'home') panel.firstChild.scrollTop = 0; if (AI) keep(v === 'chat'); if (v === 'chat') { release(); logEnd = true; log.scrollTop = log.scrollHeight; } }
     function say(who, text) {
-      var m = document.createElement('div'); m.className = 'fr-cp-m ' + who;
-      m.innerHTML = (who === 'bot' ? AV : '') + '<div>' + (text === null ? '<span class="fr-cp-dots"><i></i><i></i><i></i></span>' + (AI && who === 'bot' ? '<span class="fr-cp-think">Thinking…</span>' : '') : who === 'bot' ? fmt(text) : txt(text)) + '</div>';
-      log.appendChild(m); log.scrollTop = log.scrollHeight; endBtn.hidden = !log.querySelector('.fr-cp-m.user'); return m;
+      var m = document.createElement('div'), wait = text === null; m.className = 'fr-cp-m ' + who + (wait ? ' wait' : '');
+      /* Every answer has the mark over it. While one is coming the mark thinks beside the dots, with no bubble; a wait
+         that runs on says what is happening, as the app does after a second and a half. */
+      m.innerHTML = (who === 'bot' ? mark(wait ? 'thinking' : 'still', 'fr-cp-wm') : '') + '<div>' + (wait ? '<span class="fr-cp-dots"><i></i><i></i><i></i></span>' + (AI ? '<span class="fr-cp-think">Looking that up…</span>' : '') : who === 'bot' ? fmt(text) : txt(text)) + '</div>';
+      log.appendChild(m); endBtn.hidden = !log.querySelector('.fr-cp-m.user');
+      if (wait) setTimeout(function () { if (m.classList.contains('wait')) m.classList.add('slow'); }, 1500);
+      if (who === 'user' && !restoring) hold(m); else follow(m);
+      return m;
     }
     panel.__support = function (from) { support(from); };
     /* What the visitor has seen in the panel, bubble by bubble as it reads: the greeting, the exchanges the panel
@@ -633,7 +709,7 @@
     function greet() {
       if (!AI || log.querySelector('.fr-cp-m')) return;
       var m = say('bot', null);
-      setTimeout(function () { reveal(m.lastChild, txt('Hi there! 👋 I’m the Finrock assistant. Ask me anything about Finrock: plans and prices, banking, tax, invoices or your account.'), log); }, 450);
+      setTimeout(function () { reveal(m.lastChild, txt('Hi, I’m the Finrock assistant. Ask me anything in your own words, and if I can’t help, I’ll pass you to the team.'), log); }, 450);
     }
     var chatTs = null;
     /* Focus never scrolls the page: on a phone that scroll fights the keyboard's own and the chat jumps. A box that
@@ -656,27 +732,24 @@
         var b = document.createElement('div'); b.className = 'fr-cp-more fr-cp-acts fr-cp-agent';
         b.innerHTML = '<button type="button" class="fr-cp-a">Open chat with the team</button>';
         b.querySelector('button').addEventListener('click', function () { b.remove(); goLive(null, true); });
-        log.appendChild(b); log.scrollTop = log.scrollHeight;
+        log.appendChild(b); follow(b);
       }, 300);
       function f0() { return log.querySelector('.fr-cp-who'); }
     };
     panel.__ended = function () {
       try { sessionStorage.removeItem('fr-carry'); sessionStorage.removeItem('fr-kick'); sessionStorage.removeItem('fr-who'); } catch (e) {}
-      msgs = []; save(); log.innerHTML = ''; lastQ = ''; asking = false; endBtn.hidden = true;
+      msgs = []; save(); log.innerHTML = ''; release(); lastQ = ''; asking = false; endBtn.hidden = true;
       try { sessionStorage.removeItem('fr-live'); } catch (e) {}
       view('home'); hidePanel(false); btn.focus({ preventScroll: true });
     };
     /* A conversation left five minutes without a message is closed, so nothing is left open for anybody. A visitor
        looking at it is told in the chat, and the next question starts afresh. */
     panel.__idle = function () {
-      msgs = []; save(); log.innerHTML = ''; lastQ = ''; asking = false; endBtn.hidden = true;
+      msgs = []; save(); log.innerHTML = ''; release(); lastQ = ''; asking = false; endBtn.hidden = true;
       if (panelOpen() && !panel.querySelector('[data-v="chat"]').hidden) say('bot', 'This chat was closed after 5 minutes without a message. Ask a new question whenever you like.');
     };
-    msgs.forEach(function (m) { say(m.role === 'user' ? 'user' : 'bot', m.content); });
-    /* A log that was at its end stays there when the panel changes height, as it does when a phone's keyboard opens. */
-    var logEnd = true;
-    log.addEventListener('scroll', function () { logEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 24; }, { passive: true });
-    if (window.ResizeObserver) new ResizeObserver(function () { if (logEnd) log.scrollTop = log.scrollHeight; }).observe(log);
+    /* A conversation carried over from the last page opens at its end, with nothing held at the top. */
+    restoring = true; msgs.forEach(function (m) { say(m.role === 'user' ? 'user' : 'bot', m.content); }); restoring = false;
     function grow() { box.classList.toggle('has', !!ta.value.trim()); ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; }
     var HUMAN = /\b(human|humans|real person|actual person|someone real|live (chat|agent|person|support)|(spe+a?k|spk|sk|spek|spak|talk|tlk|chat)\s+(to|with|2)\s+(an?\s+|the\s+|your\s+|a\s+real\s+)?(someone|somebody|person|human|agent|advisor|adviser|support|team|staff|rep)|(to|with)\s+(an?\s+)?(agent|human|advisor|adviser)|customer (service|support)|operator)\b|^\s*(agent|advisor|adviser|human|person|support)\s*[?!.]*\s*$/i,
       YES = /^\s*(y|ye|yes|yea|yeah|yep|yup|ya|ok|okay|sure|please|yes please|ok please|go on|go ahead|do it|transfer( me)?|connect me|put me through)\s*[.!]*\s*$/i,
@@ -765,7 +838,7 @@
           });
         });
       });
-      log.appendChild(f); log.scrollTop = log.scrollHeight;
+      log.appendChild(f); follow(f);
       if (!n.value) n.focus({ preventScroll: true });
     }
     /* The email the team reads when nobody was online: what the visitor needs, then the conversation they had with
@@ -819,14 +892,14 @@
             var acts = document.createElement('div'); acts.className = 'fr-cp-more fr-cp-acts';
             acts.innerHTML = '<button type="button" class="fr-cp-a fr-cp-again">Try again</button><button type="button" class="fr-cp-a" data-sup="chat">Email the team</button>';
             acts.querySelector('.fr-cp-again').addEventListener('click', function () { if (busy) return; if (chatTs && !chatTs.token()) chatTs.reset(); ub.remove(); w.remove(); acts.remove(); ask(q); });
-            log.appendChild(acts); log.scrollTop = log.scrollHeight; return;
+            log.appendChild(acts); follow(acts); return;
           }
           if (!j.answer && !j.handoff) throw j; if (j.answer) { msgs.push({ role: 'assistant', content: j.answer }); save(); } if (j.handoff) { w.remove(); askTransfer(j.answer, true, !j.answer); return; } reveal(w.lastChild, fmt(j.answer), log); chime(); })
         .catch(function (j) {
           msgs.pop(); save();
           reveal(w.lastChild, txt(j && j.status === 429 ? 'That’s a lot of questions in a short time. Please try again in a little while.' : 'Sorry, I couldn’t answer just now. Please try again in a moment.'), log); chime();
         })
-        .then(function () { clearTimeout(tm); busy = false; go.disabled = false; log.scrollTop = log.scrollHeight; });
+        .then(function () { clearTimeout(tm); busy = false; go.disabled = false; follow(); });
       }
     }
     if (box) {
@@ -847,10 +920,10 @@
       if (t.hasAttribute('data-sup')) return support(t.getAttribute('data-sup'));
       if (t.hasAttribute('data-to')) return view(t.getAttribute('data-to'));
       var x = QA[+t.getAttribute('data-q')]; lastQ = x[0]; view('chat'); say('user', x[0]); var w = say('bot', null);
-      if (AI) { msgs.push({ role: 'user', content: x[0] }, { role: 'assistant', content: x[1] }); save(); tick(); setTimeout(function () { reveal(w.lastChild, fmt(x[1]), log); chime(); log.scrollTop = log.scrollHeight; if (ta && !TOUCH) ta.focus({ preventScroll: true }); }, 450); return; }
+      if (AI) { msgs.push({ role: 'user', content: x[0] }, { role: 'assistant', content: x[1] }); save(); tick(); setTimeout(function () { reveal(w.lastChild, fmt(x[1]), log); chime(); if (ta && !TOUCH) ta.focus({ preventScroll: true }); }, 450); return; }
       setTimeout(function () {
-        w.lastChild.innerHTML = fmt(x[1]); var more = document.createElement('button'); more.type = 'button'; more.className = 'fr-cp-a fr-cp-more'; more.setAttribute('data-sup', 'chat'); more.textContent = 'Didn’t answer my question?';
-        log.appendChild(more); log.scrollTop = log.scrollHeight;
+        settle(w); w.lastChild.innerHTML = fmt(x[1]); follow(); var more = document.createElement('button'); more.type = 'button'; more.className = 'fr-cp-a fr-cp-more'; more.setAttribute('data-sup', 'chat'); more.textContent = 'Didn’t answer my question?';
+        log.appendChild(more); follow(more);
       }, 600);
       panel.querySelector('[data-v="chat"] .fr-cp-back').focus({ preventScroll: true });
     });
