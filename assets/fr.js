@@ -608,7 +608,8 @@
 
   function build() {
     var base = icon.replace(/assets\/favicon\.svg$/, ''), BK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
-    var AV = '<span class="fr-cp-av">' + mark('still') + '<span class="fr-cp-on"></span></span>';
+    /* No green "online" dot beside it: that says a person is there, and this is the assistant. */
+    var AV = '<span class="fr-cp-av">' + mark('still') + '</span>';
     var XX = '<button type="button" class="fr-cp-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     panel = document.createElement('div'); panel.className = 'fr-cp'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Finrock help'); panel.tabIndex = -1;
     panel.innerHTML = '<div class="fr-cp-home" data-v="home"><div class="fr-cp-hero">' + XX + '<span class="fr-cp-mark">' + mark('greet') + '</span><h2>Hi there 👋</h2>' +
