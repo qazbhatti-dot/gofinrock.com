@@ -2,7 +2,7 @@
 
 > Finrock is a UK money app for people whose money comes from more than one place — salary, dividends, self-employment, rent, pensions, savings. One ledger holds every bank account you have — business and personal — sorts transactions in one tap, prepares Self Assessment, Making Tax Digital (MTD) quarterly updates, VAT returns and Corporation Tax from those books, and keeps the rest of adult life in the same place: bills, subscriptions, net worth, MOT, insurance, pension, property, documents and renewals. Strapline: "One life. One app."
 
-Website: https://gofinrock.com · App: https://app.gofinrock.com · Company: Finrock Global Ltd, England & Wales, company no. 15027627. UK only (England, Scotland, Wales, Northern Ireland).
+Website: https://gofinrock.com · App: https://app.gofinrock.com · Company: Finrock AI Ltd, England & Wales, company no. 17627743. UK only (England, Scotland, Wales, Northern Ireland).
 
 ## What Finrock does
 
