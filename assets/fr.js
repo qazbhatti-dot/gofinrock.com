@@ -1598,7 +1598,7 @@ document.addEventListener('click', function (e) {
     var tr = trial();
     go.textContent = r.empty ? 'Start free' : st.life ? (st.plus ? 'Start with Plus' : 'Start free') : (tr ? 'Try ' + tr + ' free' : 'Start free');
     go.href = go.href.split('?')[0] + (r.plan ? '?plan=' + r.plan + (r.acc === null ? '' : '&accountant=' + (r.acc ? 1 : 0)) : '');
-    fine.textContent = r.empty ? 'Tap one, then add VAT, payroll or CIS. It adds up as you go.' : st.life ? (st.plus ? 'Includes VAT. Cancel any time.' : 'Free for good. No card.') : 'Includes VAT. No card to start' + (r.acc ? '; our accountant starts when you subscribe.' : '.');
+    fine.textContent = r.empty ? 'Tap one, then add VAT, payroll or CIS. It adds up as you go.' : st.life ? (st.plus ? 'Nothing added at checkout. Cancel any time.' : 'Free for good. No card.') : 'Nothing added at checkout. No card to start' + (r.acc ? '; our accountant starts when you subscribe.' : '.');
     mix.hidden = !(st.ltd && st.trade);
     bar();
   }

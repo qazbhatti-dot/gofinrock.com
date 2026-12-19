@@ -16,7 +16,7 @@ Website: https://gofinrock.com · App: https://app.gofinrock.com · Company: Fin
 - Accountant portal: free for practices; scoped read-only access to client books, quarterly-review workflow, alerts.
 - Our accountant: +£10/month on your own self-employment and lets (or Limited company + accountant, per company). A qualified UK accountant checks every return against your books, queries anything odd, and files it for you wherever the rules let an accountant — and tells you when a return needs your own confirmation.
 
-## Pricing (monthly, inclusive of VAT, cancel any time, no price-rise emails)
+## Pricing (monthly, no VAT added as Finrock AI Ltd is not VAT-registered, cancel any time, no price-rise emails)
 
 Priced per person by what HMRC asks of you — never per income source. A sole trader who is also a landlord pays once.
 
