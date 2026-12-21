@@ -3479,3 +3479,4 @@ span.fr-cp-wm{width:24px;height:24px}
 .pr-calc-out .pr-go{margin-top:auto;width:100%}
 @media(prefers-reduced-motion:reduce){.pr-seg label,.pr-opt input[type=checkbox],.pr-opt input[type=checkbox]::before,.pr-step button{transition:none}}
 .pr-note a{display:inline-block;padding:12px 4px;margin:-12px 0;color:var(--ind);font-weight:700}
+.pr-add-note{margin-top:10px;font-size:14px;font-weight:650;line-height:1.45;color:var(--ind)}
