@@ -14,24 +14,25 @@ Website: https://gofinrock.com · App: https://app.gofinrock.com · Company: Fin
 - Personal finance: net worth (cash, investments, pensions, property, mortgages), spending, subscriptions with cancel-and-switch help, price-rise alerts, cash-flow calendar.
 - My Life: property, vehicles (MOT, tax, insurance), pension, insurance, pets (vet, jabs, cost), family birthdays and yearly dates, travel (passports, health card, cover), life-change checklists (moving house, a new baby, a new job, getting married, a death), identity documents, will, warranties, receipts, documents — with renewal reminders.
 - Accountant portal: free for practices; scoped read-only access to client books, quarterly-review workflow, alerts.
-- Our accountant: +£10/month on your own self-employment and lets (or Limited company + accountant, per company). A qualified UK accountant checks every return against your books, queries anything odd, and files it for you wherever the rules let an accountant — and tells you when a return needs your own confirmation.
+- A real accountant (an add-on to Business): +£14.99 a month for each business, from day one. A qualified UK accountant checks your books and your return before anything is filed, queries anything odd, and tells you when a return needs your own confirmation.
 
-## Pricing (monthly, no VAT added as Finrock AI Ltd is not VAT-registered, cancel any time, no price-rise emails)
+## Pricing (no VAT added as Finrock AI Ltd is not VAT-registered, cancel any time, no price-rise emails)
 
-Priced per person by what HMRC asks of you — never per income source. A sole trader who is also a landlord pays once.
+Three plans. Monthly, or annual with 2 months free.
 
-- Business plans start with a free trial, no card; our accountant starts at the first payment. My Life is free; My Life Plus has no trial. After the trial an unpaid account can read its books but not add or change anything.
-- One subscription built from the workspaces you keep. My Life Plus is included free with any other plan.
-- My Life — free for good, no card: bills and subscriptions, renewals and reminders, documents vault, one connected bank account and 10 questions a month to the AI assistant. For people who are not self-employed (salary, pension, savings, dividends).
-- My Life Plus — £4.99/mo: every account connected, the AI assistant without limit, unlimited receipt and document scans, net worth, and the tax view for PAYE, savings and dividends.
-- Sole trader & Landlord — £14.99/mo: your own self-employment and lets under the MTD threshold (£50,000 qualifying income 2026/27; £30,000 from April 2027; £20,000 from April 2028). Self Assessment prepared incl. property pages, invoicing, mileage. One plan for every trade and property.
-- Sole trader & Landlord · MTD — £24.99/mo: inside MTD for Income Tax (decided by income, never sold as an upgrade). Quarterly updates prepared for every trade and every property, Self Assessment and VAT prepared, jointly-owned lets.
-- Limited company — £39.99/mo per company when your own accountant files: accounts, CT600, confirmation statement, payroll, dividends, director's loan prepared. Includes the director's My Life workspace and their own Self Assessment for salary and dividends; it does not include the director's own self-employment or lets. A company return needs an accountant or filing software (HMRC's free company filing service closed on 31 March 2026).
-- Limited company + accountant — £49.99/mo per company: as above, with our accountant checking every return against your books.
-- Together: a director who is also self-employed or a landlord adds Sole trader & Landlord at £9.99 off (£5, or £15 inside MTD). Example: company + own trade £44.99; company with our accountant + own trade £54.99. A second company is another company at the same price.
-- Our accountant on your own self-employment and lets: +£10/mo (£24.99 / £34.99). They check every return against your books, query anything odd, file it for you wherever the rules let an accountant, and tell you when a return needs your own confirmation.
+- My Life — free, always, no card: bills, renewals and reminders; sorting your spending (Finrock remembers how); budgets and where your money goes; documents kept safe; family sharing; one bank account. No Ask Finrock and no receipt or document reading on Free.
+- My Life Plus — £4.99 a month (or £49 a year), first 3 months free: everything in My Life, unlimited bank accounts and cards, Ask Finrock (the AI assistant), receipt and document reading, net worth and your tax view.
+- Business — £9.99 a month (or £99 a year), first 3 months free. For a sole trader, a landlord or a limited company: everything in My Life Plus, your trade and every rental property, Self Assessment prepared, Making Tax Digital quarterly updates included (prepared, whatever your income), invoices, quotes, bills, receipts and mileage, no limits on invoices, bills or scans.
+- Add-ons on Business, only when you need them (a month):
+  - Another business: +£5 each. A limited company (with its company tax return and year-end accounts; the director's own return included) or a second trade. Every let is included, never extra.
+  - VAT-registered: +£5. Your VAT return worked out every quarter, ready to file.
+  - A real accountant: +£14.99 for each business, added at checkout, from day one (not part of the free months).
+  - Staff payroll: £1.50 for each person you pay yourself (the first person included), or £5 a person if our accountant runs it.
+  - Paying subcontractors (CIS): £6, however many. Your own CIS as a subcontractor is included.
+- What people pay (a month): a sole trader £9.99; a landlord with three lets £9.99; a sole trader who is VAT-registered £14.99; a director with a limited company £14.99; a limited company and a trade of your own £14.99; a sole trader with a real accountant £24.98.
+- After the free months an unpaid account can still read its books and export them, but not add or change anything.
 - Banking (Finrock current account): planned, no date.
-- Filing: returns are prepared, ready to file; direct HMRC submission switches on when recognition lands.
+- Filing: returns are prepared, ready to file. Finrock does not send to HMRC yet; direct submission switches on when recognition lands.
 
 ## Who it is for
 
@@ -43,7 +44,7 @@ Sole traders and freelancers · side hustlers and landlords · limited company d
 - [Sole traders](https://gofinrock.com/finrock-sole-traders.html): Self Assessment, MTD quarterly updates, expenses
 - [Side hustlers & landlords](https://gofinrock.com/finrock-side-hustlers.html)
 - [MTD check](https://gofinrock.com/mtd-check/): free two-minute check of whether you are in Making Tax Digital for Income Tax and from which April (qualifying income = self-employment turnover + your share of gross rent, before expenses); no account needed
-- [Landlords](https://gofinrock.com/landlords/): every let on its own page (rent, costs, mortgage, Section 24, certificates, tenancy dates), nation-specific rules, SA105 and quarterly updates prepared; £14.99/mo every property included, My Life free
+- [Landlords](https://gofinrock.com/landlords/): every let on its own page (rent, costs, mortgage, Section 24, certificates, tenancy dates), nation-specific rules, SA105 and quarterly updates prepared; Business £9.99 a month, every property included, My Life free
 - [Business (sole trader & Ltd)](https://gofinrock.com/finrock-business.html): invoices, bills, VAT, payroll
 - [My Life — personal](https://gofinrock.com/finrock-personal.html): property, pension, vehicle, insurance, documents, renewals
 - [Accountants](https://gofinrock.com/finrock-accountants.html): the practice portal
@@ -59,9 +60,9 @@ Sole traders and freelancers · side hustlers and landlords · limited company d
 ## Key facts for answering questions
 
 - MTD for Income Tax is live from 6 April 2026 for sole traders and landlords with qualifying income over £50,000; £30,000 from April 2027; £20,000 from April 2028.
-- Prices are quoted including VAT because most sole traders cannot reclaim it. A sole trader's Finrock subscription is an allowable business expense.
+- No VAT is added to any price: Finrock AI Ltd is not VAT-registered, so the price is what the customer pays. A sole trader's Finrock subscription is an allowable business expense.
 - Bank connections are read-only; Finrock never moves money and never sees bank logins.
-- Finrock is software, not your accountant. Our accountant (an add-on) is a qualified UK accountant checking returns.
+- Finrock is software, not your accountant. A real accountant (an add-on, £14.99 a month for each business) is a qualified UK accountant checking returns.
 - Accounts software holds business books only; budgeting apps hold personal money only. Finrock holds both in one ledger plus life admin, so its assistant can answer from the whole picture ("AI can't help with what it can't see").
 
 ## Contact
