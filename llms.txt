@@ -20,7 +20,7 @@ Website: https://gofinrock.com · App: https://app.gofinrock.com · Company: Fin
 
 Three plans. Monthly, or annual with 2 months free.
 
-- My Life — free, always, no card: bills, renewals and reminders; sorting your spending (Finrock remembers how); budgets and where your money goes; documents kept safe; family sharing; one bank account. No Ask Finrock and no receipt or document reading on Free.
+- My Life — free, always, no card: bills, renewals and reminders; sorting your spending (Finrock remembers how); budgets and where your money goes; documents kept safe; family sharing; one bank account. No Ask Finrock and no receipt or document reading on Free. My Life and My Life Plus are for personal money only: a trade, lets or a company need Business.
 - My Life Plus — £4.99 a month (or £49 a year), first 3 months free: everything in My Life, unlimited bank accounts and cards, Ask Finrock (the AI assistant), receipt and document reading, net worth and your tax view.
 - Business — £9.99 a month (or £99 a year), first 3 months free. For a sole trader, a landlord or a limited company: everything in My Life Plus, your trade and every rental property, Self Assessment prepared, Making Tax Digital quarterly updates included (prepared, whatever your income), invoices, quotes, bills, receipts and mileage, no limits on invoices, bills or scans.
 - Add-ons on Business, only when you need them (a month):
