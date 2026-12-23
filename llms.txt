@@ -1,12 +1,12 @@
 # Finrock
 
-> Finrock is a UK money app for people whose money comes from more than one place — salary, dividends, self-employment, rent, pensions, savings. One ledger holds every bank account you have — business and personal — sorts transactions in one tap, prepares Self Assessment, Making Tax Digital (MTD) quarterly updates, VAT returns and Corporation Tax from those books, and keeps the rest of adult life in the same place: bills, subscriptions, net worth, MOT, insurance, pension, property, documents and renewals. Strapline: "One life. One app."
+> Finrock is a UK money app for people whose money comes from more than one place — salary, dividends, self-employment, rent, pensions, savings. One ledger holds the statements from every bank account you have — business and personal — sorts transactions in one tap, prepares Self Assessment, Making Tax Digital (MTD) quarterly updates, VAT returns and Corporation Tax from those books, and keeps the rest of adult life in the same place: bills, subscriptions, net worth, MOT, insurance, pension, property, documents and renewals. Strapline: "One life. One app."
 
 Website: https://gofinrock.com · App: https://app.gofinrock.com · Company: Finrock AI Ltd, England & Wales, company no. 17627743. UK only (England, Scotland, Wales, Northern Ireland).
 
 ## What Finrock does
 
-- Connects every UK bank via read-only Open Banking; imports CSV/OFX/QIF statements; scans receipts by photo or voice.
+- Imports bank statements (PDF, CSV, OFX or QIF) from any UK bank; read-only bank connections through Open Banking are coming soon, not live yet; scans receipts by photo or voice.
 - One ledger, each entry marked business or personal. Business books stay clean for filing; personal spending powers budgets, subscriptions and the Self Assessment estimate.
 - Tax prepared from the books: Self Assessment (SA100/SA103/SA105), MTD Income Tax quarterly updates, MTD VAT 9-box returns, CT600, Companies House confirmation statement prep, payroll prepared, CIS, capital allowances, dividends and director's loans. Submission from inside the app switches on when HMRC recognition lands; until then figures are filed through HMRC's own service.
 - Live tax estimate and a tracked "tax pot" so the January bill is never a surprise.
@@ -20,8 +20,8 @@ Website: https://gofinrock.com · App: https://app.gofinrock.com · Company: Fin
 
 Three plans. Monthly, or annual with 2 months free. No card to start: a card is asked for 7 days before the free months end. The 3 free months are for trying Finrock, sorting and getting returns ready; filing a return, or sending one to our accountant for review, ends them that day and the plan starts. Free months are given once per taxpayer (by UTR, company number or VAT number, not email), and not again after cancelling. Adding a real accountant takes a card at once. Annual without an accountant keeps the 3 free months; annual with a real accountant is paid in full on day one, with no free months.
 
-- My Life — free, always, no card: bills, renewals and reminders; sorting your spending (Finrock remembers how); budgets and where your money goes; documents kept safe; family sharing; live location, when someone in the family has My Life Plus and has switched it on (then everyone in that family can share and see, within that family); one bank account; Ask Finrock, 5 questions a month; and 2 receipt or document scans a month (a scan that could not be read is not counted, and the month starts again on the 1st). My Life and My Life Plus are for personal money only: a trade, lets or a company need Business.
-- My Life Plus — £4.99 a month (or £49 a year), first 3 months free: everything in My Life, unlimited bank accounts and cards, Ask Finrock (the AI assistant) and receipt and document reading with no limit, net worth and your tax view, and live location shared with your family: one person on Plus switches it on and it works for everyone in the family, Free included.
+- My Life — free, always, no card: bills, renewals and reminders; sorting your spending (Finrock remembers how); budgets and where your money goes; documents kept safe; family sharing; live location, when someone in the family has My Life Plus and has switched it on (then everyone in that family can share and see, within that family); statement import, and one bank account when connections open; Ask Finrock, 5 questions a month; and 2 receipt or document scans a month (a scan that could not be read is not counted, and the month starts again on the 1st). My Life and My Life Plus are for personal money only: a trade, lets or a company need Business.
+- My Life Plus — £4.99 a month (or £49 a year), first 3 months free: everything in My Life, unlimited bank accounts and cards when connections open, Ask Finrock (the AI assistant) and receipt and document reading with no limit, net worth and your tax view, and live location shared with your family: one person on Plus switches it on and it works for everyone in the family, Free included.
 - Business — £9.99 a month (or £99 a year), first 3 months free, for ONE business of any kind: a sole trade (every let included), a partnership, or a limited company (the director's own return included). Everything in My Life Plus, Self Assessment prepared, Making Tax Digital quarterly updates included (prepared, whatever your income), invoices, quotes, bills, receipts and mileage, no limits on invoices, bills or scans.
 - Add-ons on Business, only when you need them (a month):
   - Each further business: +£5 each. A limited company (with its company tax return and year-end accounts), a partnership or another trade. Your own trade and all your lets are one business, however many lets; a company is another, and a partnership another. So a director with a company and lets (or a trade) of their own pays £14.99 (£9.99 + £5).
@@ -51,7 +51,7 @@ Sole traders and freelancers · side hustlers and landlords · limited company d
 - [Switching](https://gofinrock.com/finrock-switch.html): how Finrock compares with accounts software and budgeting apps (no products named), and an honest list of when not to switch
 - [Pricing](https://gofinrock.com/finrock-pricing.html)
 - [Banking — coming soon](https://gofinrock.com/finrock-banking.html)
-- [Security](https://gofinrock.com/finrock-security.html): read-only Open Banking, UK-hosted, encryption, export/delete
+- [Security](https://gofinrock.com/finrock-security.html): no bank login needed, UK-hosted, encryption, export/delete
 - [Help centre](https://gofinrock.com/finrock-help.html): FAQ
 
 ## Guides
@@ -61,7 +61,7 @@ Sole traders and freelancers · side hustlers and landlords · limited company d
 
 - MTD for Income Tax is live from 6 April 2026 for sole traders and landlords with qualifying income over £50,000; £30,000 from April 2027; £20,000 from April 2028.
 - No VAT is added to any price: Finrock AI Ltd is not VAT-registered, so the price is what the customer pays. A sole trader's Finrock subscription is an allowable business expense.
-- Bank connections are read-only; Finrock never moves money and never sees bank logins.
+- Bank connections are not live yet: people upload statements. When they open they will be read-only. Finrock never moves money and never sees bank logins.
 - Finrock is software, not your accountant. A real accountant (an add-on, £14.99 a month for each business) is a qualified UK accountant checking returns.
 - Accounts software holds business books only; budgeting apps hold personal money only. Finrock holds both in one ledger plus life admin, so its assistant can answer from the whole picture ("AI can't help with what it can't see").
 
